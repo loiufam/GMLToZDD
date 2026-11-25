@@ -1,0 +1,10 @@
+index,kind,rows,cols,max_row_width,pivot,column_offset
+0,hard,1000,20,3,1,0
+1,filler,3000,12,8,0,20
+2,filler,3000,12,8,0,32
+3,filler,3000,12,8,0,44
+4,filler,3000,12,8,0,56
+5,filler,3000,12,8,0,68
+6,filler,3000,12,8,0,80
+7,filler,3000,12,8,0,92
+8,filler,3000,12,8,0,104

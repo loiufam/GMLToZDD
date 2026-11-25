@@ -1,0 +1,7 @@
+Instance: grafo8922.92
+启用DynDXD算法求解: grafo8922.92
+rows: 144030
+cols: 700
+设置并行线程数为: 8
+
+[experiment] process timeout after 1500s

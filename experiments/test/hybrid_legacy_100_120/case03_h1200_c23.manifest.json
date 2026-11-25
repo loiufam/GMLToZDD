@@ -1,0 +1,21 @@
+{
+  "base_seed": 20261120,
+  "blocks": 9,
+  "cols": 119,
+  "cols_per_block": 16,
+  "filler_cols_per_block": 12,
+  "filler_max_row_width": 8,
+  "filler_rows_per_block": 3500,
+  "hard_blocks": 1,
+  "hard_cols_per_block": 23,
+  "hard_rows_per_block": 1200,
+  "known_solution_count_lower_bound": 1,
+  "max_row_width": 3,
+  "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/test/hybrid_boundary_20261120/h1200_c23.txt",
+  "pivot": true,
+  "report": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/test/hybrid_boundary_20261120/h1200_c23.report.csv",
+  "rows": 29200,
+  "rows_per_block": 100,
+  "seed": 1865219181,
+  "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10101.92.graphml"
+}

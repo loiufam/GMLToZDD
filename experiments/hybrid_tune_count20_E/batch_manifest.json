@@ -1,0 +1,4955 @@
+{
+  "available_graphs": 350,
+  "base_seed": 20261120,
+  "cases": [
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 25,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1368
+        },
+        {
+          "cols": 15,
+          "column_offset": 25,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3605
+        },
+        {
+          "cols": 15,
+          "column_offset": 40,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3655
+        },
+        {
+          "cols": 14,
+          "column_offset": 55,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3669
+        },
+        {
+          "cols": 15,
+          "column_offset": 69,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3604
+        },
+        {
+          "cols": 14,
+          "column_offset": 84,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3664
+        },
+        {
+          "cols": 15,
+          "column_offset": 98,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3606
+        },
+        {
+          "cols": 14,
+          "column_offset": 113,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3671
+        },
+        {
+          "cols": 14,
+          "column_offset": 127,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3686
+        },
+        {
+          "cols": 14,
+          "column_offset": 141,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3664
+        },
+        {
+          "cols": 15,
+          "column_offset": 155,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3687
+        },
+        {
+          "cols": 14,
+          "column_offset": 170,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3651
+        },
+        {
+          "cols": 15,
+          "column_offset": 184,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3657
+        },
+        {
+          "cols": 14,
+          "column_offset": 199,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3604
+        },
+        {
+          "cols": 14,
+          "column_offset": 213,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3605
+        },
+        {
+          "cols": 15,
+          "column_offset": 227,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3654
+        },
+        {
+          "cols": 14,
+          "column_offset": 242,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3694
+        },
+        {
+          "cols": 15,
+          "column_offset": 256,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3660
+        },
+        {
+          "cols": 15,
+          "column_offset": 271,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3652
+        },
+        {
+          "cols": 14,
+          "column_offset": 286,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3608
+        },
+        {
+          "cols": 15,
+          "column_offset": 300,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3630
+        },
+        {
+          "cols": 15,
+          "column_offset": 315,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3611
+        },
+        {
+          "cols": 14,
+          "column_offset": 330,
+          "index": 22,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3663
+        },
+        {
+          "cols": 15,
+          "column_offset": 344,
+          "index": 23,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3651
+        }
+      ],
+      "blocks": 24,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 359,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo10308.96.txt",
+      "pivot": true,
+      "rows": 85219,
+      "rows_per_block": 100,
+      "seed": 2840695848,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10308.96.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 25,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1398
+        },
+        {
+          "cols": 15,
+          "column_offset": 25,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3624
+        },
+        {
+          "cols": 14,
+          "column_offset": 40,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3657
+        },
+        {
+          "cols": 15,
+          "column_offset": 54,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3619
+        },
+        {
+          "cols": 15,
+          "column_offset": 69,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3687
+        },
+        {
+          "cols": 14,
+          "column_offset": 84,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3601
+        },
+        {
+          "cols": 15,
+          "column_offset": 98,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3672
+        },
+        {
+          "cols": 15,
+          "column_offset": 113,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3607
+        },
+        {
+          "cols": 15,
+          "column_offset": 128,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3680
+        },
+        {
+          "cols": 14,
+          "column_offset": 143,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3616
+        },
+        {
+          "cols": 14,
+          "column_offset": 157,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3612
+        },
+        {
+          "cols": 14,
+          "column_offset": 171,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3628
+        },
+        {
+          "cols": 15,
+          "column_offset": 185,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3608
+        },
+        {
+          "cols": 14,
+          "column_offset": 200,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3676
+        },
+        {
+          "cols": 14,
+          "column_offset": 214,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3611
+        },
+        {
+          "cols": 14,
+          "column_offset": 228,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3610
+        },
+        {
+          "cols": 15,
+          "column_offset": 242,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3622
+        },
+        {
+          "cols": 14,
+          "column_offset": 257,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3669
+        },
+        {
+          "cols": 15,
+          "column_offset": 271,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3600
+        },
+        {
+          "cols": 15,
+          "column_offset": 286,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3617
+        },
+        {
+          "cols": 15,
+          "column_offset": 301,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3636
+        }
+      ],
+      "blocks": 21,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 316,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo10358.95.txt",
+      "pivot": true,
+      "rows": 74050,
+      "rows_per_block": 100,
+      "seed": 3399483041,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10358.95.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 23,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1384
+        },
+        {
+          "cols": 14,
+          "column_offset": 23,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3604
+        },
+        {
+          "cols": 15,
+          "column_offset": 37,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3614
+        },
+        {
+          "cols": 14,
+          "column_offset": 52,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3603
+        },
+        {
+          "cols": 14,
+          "column_offset": 66,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3628
+        },
+        {
+          "cols": 14,
+          "column_offset": 80,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3698
+        },
+        {
+          "cols": 15,
+          "column_offset": 94,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3664
+        },
+        {
+          "cols": 14,
+          "column_offset": 109,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3665
+        },
+        {
+          "cols": 14,
+          "column_offset": 123,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3697
+        },
+        {
+          "cols": 15,
+          "column_offset": 137,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3654
+        },
+        {
+          "cols": 14,
+          "column_offset": 152,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3682
+        },
+        {
+          "cols": 14,
+          "column_offset": 166,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3620
+        },
+        {
+          "cols": 15,
+          "column_offset": 180,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3619
+        },
+        {
+          "cols": 15,
+          "column_offset": 195,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3669
+        },
+        {
+          "cols": 15,
+          "column_offset": 210,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3681
+        },
+        {
+          "cols": 15,
+          "column_offset": 225,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3693
+        },
+        {
+          "cols": 14,
+          "column_offset": 240,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3618
+        },
+        {
+          "cols": 15,
+          "column_offset": 254,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3687
+        },
+        {
+          "cols": 14,
+          "column_offset": 269,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3693
+        },
+        {
+          "cols": 14,
+          "column_offset": 283,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3659
+        },
+        {
+          "cols": 14,
+          "column_offset": 297,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3639
+        }
+      ],
+      "blocks": 21,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 311,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo10366.99.txt",
+      "pivot": true,
+      "rows": 74471,
+      "rows_per_block": 100,
+      "seed": 3464341376,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10366.99.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 23,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1367
+        },
+        {
+          "cols": 14,
+          "column_offset": 23,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3662
+        },
+        {
+          "cols": 15,
+          "column_offset": 37,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3613
+        },
+        {
+          "cols": 14,
+          "column_offset": 52,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3671
+        },
+        {
+          "cols": 14,
+          "column_offset": 66,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3655
+        },
+        {
+          "cols": 15,
+          "column_offset": 80,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3610
+        },
+        {
+          "cols": 15,
+          "column_offset": 95,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3669
+        },
+        {
+          "cols": 14,
+          "column_offset": 110,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3601
+        },
+        {
+          "cols": 14,
+          "column_offset": 124,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3686
+        },
+        {
+          "cols": 14,
+          "column_offset": 138,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3688
+        },
+        {
+          "cols": 15,
+          "column_offset": 152,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3626
+        },
+        {
+          "cols": 15,
+          "column_offset": 167,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3671
+        },
+        {
+          "cols": 15,
+          "column_offset": 182,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3632
+        },
+        {
+          "cols": 14,
+          "column_offset": 197,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3630
+        },
+        {
+          "cols": 14,
+          "column_offset": 211,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3602
+        },
+        {
+          "cols": 15,
+          "column_offset": 225,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3634
+        },
+        {
+          "cols": 15,
+          "column_offset": 240,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3663
+        },
+        {
+          "cols": 14,
+          "column_offset": 255,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3617
+        },
+        {
+          "cols": 14,
+          "column_offset": 269,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3671
+        },
+        {
+          "cols": 15,
+          "column_offset": 283,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3644
+        },
+        {
+          "cols": 14,
+          "column_offset": 298,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3629
+        },
+        {
+          "cols": 15,
+          "column_offset": 312,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3643
+        },
+        {
+          "cols": 15,
+          "column_offset": 327,
+          "index": 22,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3613
+        },
+        {
+          "cols": 14,
+          "column_offset": 342,
+          "index": 23,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3669
+        },
+        {
+          "cols": 14,
+          "column_offset": 356,
+          "index": 24,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3668
+        }
+      ],
+      "blocks": 25,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 370,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo10386.99.txt",
+      "pivot": true,
+      "rows": 88834,
+      "rows_per_block": 100,
+      "seed": 3718103318,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10386.99.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 23,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1364
+        },
+        {
+          "cols": 15,
+          "column_offset": 23,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3674
+        },
+        {
+          "cols": 14,
+          "column_offset": 38,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3606
+        },
+        {
+          "cols": 15,
+          "column_offset": 52,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3689
+        },
+        {
+          "cols": 15,
+          "column_offset": 67,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3672
+        },
+        {
+          "cols": 14,
+          "column_offset": 82,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3620
+        },
+        {
+          "cols": 15,
+          "column_offset": 96,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3676
+        },
+        {
+          "cols": 14,
+          "column_offset": 111,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3696
+        },
+        {
+          "cols": 15,
+          "column_offset": 125,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3641
+        },
+        {
+          "cols": 15,
+          "column_offset": 140,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3685
+        },
+        {
+          "cols": 15,
+          "column_offset": 155,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3602
+        },
+        {
+          "cols": 15,
+          "column_offset": 170,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3634
+        },
+        {
+          "cols": 15,
+          "column_offset": 185,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3658
+        },
+        {
+          "cols": 14,
+          "column_offset": 200,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3670
+        },
+        {
+          "cols": 14,
+          "column_offset": 214,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3630
+        },
+        {
+          "cols": 15,
+          "column_offset": 228,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3608
+        },
+        {
+          "cols": 15,
+          "column_offset": 243,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3601
+        },
+        {
+          "cols": 14,
+          "column_offset": 258,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3629
+        },
+        {
+          "cols": 14,
+          "column_offset": 272,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3677
+        },
+        {
+          "cols": 15,
+          "column_offset": 286,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3629
+        },
+        {
+          "cols": 14,
+          "column_offset": 301,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3685
+        },
+        {
+          "cols": 14,
+          "column_offset": 315,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3655
+        },
+        {
+          "cols": 15,
+          "column_offset": 329,
+          "index": 22,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3650
+        },
+        {
+          "cols": 15,
+          "column_offset": 344,
+          "index": 23,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3654
+        }
+      ],
+      "blocks": 24,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 359,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo10433.97.txt",
+      "pivot": true,
+      "rows": 85305,
+      "rows_per_block": 100,
+      "seed": 3564599450,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10433.97.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 23,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1387
+        },
+        {
+          "cols": 15,
+          "column_offset": 23,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3692
+        },
+        {
+          "cols": 14,
+          "column_offset": 38,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3674
+        },
+        {
+          "cols": 15,
+          "column_offset": 52,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3699
+        },
+        {
+          "cols": 14,
+          "column_offset": 67,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3662
+        },
+        {
+          "cols": 15,
+          "column_offset": 81,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3636
+        },
+        {
+          "cols": 15,
+          "column_offset": 96,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3654
+        },
+        {
+          "cols": 15,
+          "column_offset": 111,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3644
+        },
+        {
+          "cols": 15,
+          "column_offset": 126,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3620
+        },
+        {
+          "cols": 15,
+          "column_offset": 141,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3600
+        },
+        {
+          "cols": 15,
+          "column_offset": 156,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3601
+        },
+        {
+          "cols": 15,
+          "column_offset": 171,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3648
+        },
+        {
+          "cols": 14,
+          "column_offset": 186,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3638
+        },
+        {
+          "cols": 14,
+          "column_offset": 200,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3645
+        },
+        {
+          "cols": 15,
+          "column_offset": 214,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3609
+        },
+        {
+          "cols": 14,
+          "column_offset": 229,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3629
+        },
+        {
+          "cols": 14,
+          "column_offset": 243,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3653
+        },
+        {
+          "cols": 14,
+          "column_offset": 257,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3604
+        },
+        {
+          "cols": 14,
+          "column_offset": 271,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3677
+        },
+        {
+          "cols": 14,
+          "column_offset": 285,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3678
+        },
+        {
+          "cols": 14,
+          "column_offset": 299,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3687
+        },
+        {
+          "cols": 14,
+          "column_offset": 313,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3661
+        }
+      ],
+      "blocks": 22,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 327,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo10609.100.txt",
+      "pivot": true,
+      "rows": 77998,
+      "rows_per_block": 100,
+      "seed": 1795548753,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10609.100.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 23,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1379
+        },
+        {
+          "cols": 14,
+          "column_offset": 23,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3641
+        },
+        {
+          "cols": 15,
+          "column_offset": 37,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3637
+        },
+        {
+          "cols": 14,
+          "column_offset": 52,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3700
+        },
+        {
+          "cols": 15,
+          "column_offset": 66,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3639
+        },
+        {
+          "cols": 14,
+          "column_offset": 81,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3652
+        },
+        {
+          "cols": 14,
+          "column_offset": 95,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3636
+        },
+        {
+          "cols": 14,
+          "column_offset": 109,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3654
+        },
+        {
+          "cols": 14,
+          "column_offset": 123,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3672
+        },
+        {
+          "cols": 14,
+          "column_offset": 137,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3668
+        },
+        {
+          "cols": 14,
+          "column_offset": 151,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3614
+        },
+        {
+          "cols": 14,
+          "column_offset": 165,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3608
+        },
+        {
+          "cols": 15,
+          "column_offset": 179,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3667
+        },
+        {
+          "cols": 15,
+          "column_offset": 194,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3637
+        },
+        {
+          "cols": 15,
+          "column_offset": 209,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3604
+        },
+        {
+          "cols": 15,
+          "column_offset": 224,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3667
+        },
+        {
+          "cols": 15,
+          "column_offset": 239,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3616
+        },
+        {
+          "cols": 14,
+          "column_offset": 254,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3664
+        },
+        {
+          "cols": 15,
+          "column_offset": 268,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3653
+        },
+        {
+          "cols": 15,
+          "column_offset": 283,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3692
+        },
+        {
+          "cols": 15,
+          "column_offset": 298,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3644
+        },
+        {
+          "cols": 15,
+          "column_offset": 313,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3680
+        },
+        {
+          "cols": 15,
+          "column_offset": 328,
+          "index": 22,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3628
+        },
+        {
+          "cols": 14,
+          "column_offset": 343,
+          "index": 23,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3662
+        },
+        {
+          "cols": 15,
+          "column_offset": 357,
+          "index": 24,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3640
+        }
+      ],
+      "blocks": 25,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 372,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo10611.94.txt",
+      "pivot": true,
+      "rows": 88954,
+      "rows_per_block": 100,
+      "seed": 1157854022,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10611.94.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 24,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1394
+        },
+        {
+          "cols": 15,
+          "column_offset": 24,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3652
+        },
+        {
+          "cols": 14,
+          "column_offset": 39,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3685
+        },
+        {
+          "cols": 14,
+          "column_offset": 53,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3659
+        },
+        {
+          "cols": 15,
+          "column_offset": 67,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3693
+        },
+        {
+          "cols": 15,
+          "column_offset": 82,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3645
+        },
+        {
+          "cols": 14,
+          "column_offset": 97,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3649
+        },
+        {
+          "cols": 14,
+          "column_offset": 111,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3601
+        },
+        {
+          "cols": 14,
+          "column_offset": 125,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3606
+        },
+        {
+          "cols": 14,
+          "column_offset": 139,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3696
+        },
+        {
+          "cols": 14,
+          "column_offset": 153,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3628
+        },
+        {
+          "cols": 14,
+          "column_offset": 167,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3696
+        },
+        {
+          "cols": 15,
+          "column_offset": 181,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3645
+        },
+        {
+          "cols": 14,
+          "column_offset": 196,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3643
+        },
+        {
+          "cols": 14,
+          "column_offset": 210,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3657
+        },
+        {
+          "cols": 14,
+          "column_offset": 224,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3620
+        },
+        {
+          "cols": 14,
+          "column_offset": 238,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3648
+        },
+        {
+          "cols": 14,
+          "column_offset": 252,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3651
+        },
+        {
+          "cols": 15,
+          "column_offset": 266,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3688
+        },
+        {
+          "cols": 15,
+          "column_offset": 281,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3636
+        },
+        {
+          "cols": 15,
+          "column_offset": 296,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3677
+        },
+        {
+          "cols": 14,
+          "column_offset": 311,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3671
+        }
+      ],
+      "blocks": 22,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 325,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo10822.97.txt",
+      "pivot": true,
+      "rows": 78140,
+      "rows_per_block": 100,
+      "seed": 3449820017,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10822.97.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 25,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1397
+        },
+        {
+          "cols": 15,
+          "column_offset": 25,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3700
+        },
+        {
+          "cols": 14,
+          "column_offset": 40,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3602
+        },
+        {
+          "cols": 14,
+          "column_offset": 54,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3688
+        },
+        {
+          "cols": 14,
+          "column_offset": 68,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3685
+        },
+        {
+          "cols": 14,
+          "column_offset": 82,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3643
+        },
+        {
+          "cols": 14,
+          "column_offset": 96,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3639
+        },
+        {
+          "cols": 14,
+          "column_offset": 110,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3692
+        },
+        {
+          "cols": 14,
+          "column_offset": 124,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3669
+        },
+        {
+          "cols": 14,
+          "column_offset": 138,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3614
+        },
+        {
+          "cols": 14,
+          "column_offset": 152,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3640
+        },
+        {
+          "cols": 15,
+          "column_offset": 166,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3680
+        },
+        {
+          "cols": 14,
+          "column_offset": 181,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3636
+        },
+        {
+          "cols": 15,
+          "column_offset": 195,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3643
+        },
+        {
+          "cols": 14,
+          "column_offset": 210,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3672
+        },
+        {
+          "cols": 14,
+          "column_offset": 224,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3606
+        },
+        {
+          "cols": 15,
+          "column_offset": 238,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3613
+        },
+        {
+          "cols": 14,
+          "column_offset": 253,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3672
+        },
+        {
+          "cols": 15,
+          "column_offset": 267,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3647
+        },
+        {
+          "cols": 15,
+          "column_offset": 282,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3628
+        },
+        {
+          "cols": 14,
+          "column_offset": 297,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3657
+        },
+        {
+          "cols": 15,
+          "column_offset": 311,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3680
+        },
+        {
+          "cols": 14,
+          "column_offset": 326,
+          "index": 22,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3679
+        },
+        {
+          "cols": 15,
+          "column_offset": 340,
+          "index": 23,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3624
+        },
+        {
+          "cols": 15,
+          "column_offset": 355,
+          "index": 24,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3681
+        }
+      ],
+      "blocks": 25,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 370,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo10869.96.txt",
+      "pivot": true,
+      "rows": 89087,
+      "rows_per_block": 100,
+      "seed": 1264587568,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10869.96.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 23,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1392
+        },
+        {
+          "cols": 15,
+          "column_offset": 23,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3665
+        },
+        {
+          "cols": 15,
+          "column_offset": 38,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3653
+        },
+        {
+          "cols": 15,
+          "column_offset": 53,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3608
+        },
+        {
+          "cols": 14,
+          "column_offset": 68,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3648
+        },
+        {
+          "cols": 15,
+          "column_offset": 82,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3606
+        },
+        {
+          "cols": 14,
+          "column_offset": 97,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3690
+        },
+        {
+          "cols": 14,
+          "column_offset": 111,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3606
+        },
+        {
+          "cols": 14,
+          "column_offset": 125,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3604
+        },
+        {
+          "cols": 15,
+          "column_offset": 139,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3645
+        },
+        {
+          "cols": 15,
+          "column_offset": 154,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3635
+        },
+        {
+          "cols": 15,
+          "column_offset": 169,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3658
+        },
+        {
+          "cols": 14,
+          "column_offset": 184,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3682
+        },
+        {
+          "cols": 15,
+          "column_offset": 198,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3615
+        },
+        {
+          "cols": 15,
+          "column_offset": 213,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3605
+        },
+        {
+          "cols": 14,
+          "column_offset": 228,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3624
+        },
+        {
+          "cols": 14,
+          "column_offset": 242,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3643
+        },
+        {
+          "cols": 15,
+          "column_offset": 256,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3693
+        },
+        {
+          "cols": 15,
+          "column_offset": 271,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3673
+        },
+        {
+          "cols": 15,
+          "column_offset": 286,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3619
+        },
+        {
+          "cols": 14,
+          "column_offset": 301,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3670
+        },
+        {
+          "cols": 14,
+          "column_offset": 315,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3626
+        },
+        {
+          "cols": 14,
+          "column_offset": 329,
+          "index": 22,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3659
+        }
+      ],
+      "blocks": 23,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 343,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo10925.95.txt",
+      "pivot": true,
+      "rows": 81519,
+      "rows_per_block": 100,
+      "seed": 2744115396,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10925.95.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 23,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1353
+        },
+        {
+          "cols": 15,
+          "column_offset": 23,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3644
+        },
+        {
+          "cols": 15,
+          "column_offset": 38,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3620
+        },
+        {
+          "cols": 15,
+          "column_offset": 53,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3643
+        },
+        {
+          "cols": 15,
+          "column_offset": 68,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3631
+        },
+        {
+          "cols": 15,
+          "column_offset": 83,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3623
+        },
+        {
+          "cols": 14,
+          "column_offset": 98,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3669
+        },
+        {
+          "cols": 15,
+          "column_offset": 112,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3685
+        },
+        {
+          "cols": 14,
+          "column_offset": 127,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3699
+        },
+        {
+          "cols": 15,
+          "column_offset": 141,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3607
+        },
+        {
+          "cols": 14,
+          "column_offset": 156,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3660
+        },
+        {
+          "cols": 14,
+          "column_offset": 170,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3645
+        },
+        {
+          "cols": 14,
+          "column_offset": 184,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3699
+        },
+        {
+          "cols": 15,
+          "column_offset": 198,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3616
+        },
+        {
+          "cols": 15,
+          "column_offset": 213,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3630
+        },
+        {
+          "cols": 15,
+          "column_offset": 228,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3666
+        },
+        {
+          "cols": 15,
+          "column_offset": 243,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3679
+        },
+        {
+          "cols": 15,
+          "column_offset": 258,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3624
+        },
+        {
+          "cols": 14,
+          "column_offset": 273,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3606
+        },
+        {
+          "cols": 14,
+          "column_offset": 287,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3635
+        },
+        {
+          "cols": 15,
+          "column_offset": 301,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3670
+        },
+        {
+          "cols": 14,
+          "column_offset": 316,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3669
+        }
+      ],
+      "blocks": 22,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 330,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo10999.92.txt",
+      "pivot": true,
+      "rows": 77973,
+      "rows_per_block": 100,
+      "seed": 3115345850,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10999.92.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 25,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1358
+        },
+        {
+          "cols": 14,
+          "column_offset": 25,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3642
+        },
+        {
+          "cols": 14,
+          "column_offset": 39,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3656
+        },
+        {
+          "cols": 15,
+          "column_offset": 53,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3612
+        },
+        {
+          "cols": 15,
+          "column_offset": 68,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3670
+        },
+        {
+          "cols": 14,
+          "column_offset": 83,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3684
+        },
+        {
+          "cols": 15,
+          "column_offset": 97,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3630
+        },
+        {
+          "cols": 14,
+          "column_offset": 112,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3681
+        },
+        {
+          "cols": 15,
+          "column_offset": 126,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3658
+        },
+        {
+          "cols": 15,
+          "column_offset": 141,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3615
+        },
+        {
+          "cols": 15,
+          "column_offset": 156,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3617
+        },
+        {
+          "cols": 14,
+          "column_offset": 171,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3634
+        },
+        {
+          "cols": 14,
+          "column_offset": 185,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3632
+        },
+        {
+          "cols": 15,
+          "column_offset": 199,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3669
+        },
+        {
+          "cols": 14,
+          "column_offset": 214,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3683
+        },
+        {
+          "cols": 14,
+          "column_offset": 228,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3668
+        },
+        {
+          "cols": 15,
+          "column_offset": 242,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3614
+        },
+        {
+          "cols": 15,
+          "column_offset": 257,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3672
+        },
+        {
+          "cols": 14,
+          "column_offset": 272,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3669
+        },
+        {
+          "cols": 15,
+          "column_offset": 286,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3610
+        },
+        {
+          "cols": 15,
+          "column_offset": 301,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3627
+        },
+        {
+          "cols": 15,
+          "column_offset": 316,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3695
+        },
+        {
+          "cols": 15,
+          "column_offset": 331,
+          "index": 22,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3620
+        }
+      ],
+      "blocks": 23,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 346,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo11040.95.txt",
+      "pivot": true,
+      "rows": 81616,
+      "rows_per_block": 100,
+      "seed": 1613416625,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo11040.95.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 24,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1380
+        },
+        {
+          "cols": 14,
+          "column_offset": 24,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3656
+        },
+        {
+          "cols": 15,
+          "column_offset": 38,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3621
+        },
+        {
+          "cols": 15,
+          "column_offset": 53,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3635
+        },
+        {
+          "cols": 14,
+          "column_offset": 68,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3612
+        },
+        {
+          "cols": 14,
+          "column_offset": 82,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3641
+        },
+        {
+          "cols": 14,
+          "column_offset": 96,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3627
+        },
+        {
+          "cols": 15,
+          "column_offset": 110,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3625
+        },
+        {
+          "cols": 14,
+          "column_offset": 125,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3657
+        },
+        {
+          "cols": 14,
+          "column_offset": 139,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3600
+        },
+        {
+          "cols": 15,
+          "column_offset": 153,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3609
+        },
+        {
+          "cols": 15,
+          "column_offset": 168,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3672
+        },
+        {
+          "cols": 14,
+          "column_offset": 183,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3675
+        },
+        {
+          "cols": 14,
+          "column_offset": 197,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3676
+        },
+        {
+          "cols": 15,
+          "column_offset": 211,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3660
+        },
+        {
+          "cols": 15,
+          "column_offset": 226,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3643
+        },
+        {
+          "cols": 15,
+          "column_offset": 241,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3620
+        },
+        {
+          "cols": 14,
+          "column_offset": 256,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3642
+        },
+        {
+          "cols": 15,
+          "column_offset": 270,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3616
+        },
+        {
+          "cols": 15,
+          "column_offset": 285,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3682
+        },
+        {
+          "cols": 15,
+          "column_offset": 300,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3610
+        },
+        {
+          "cols": 14,
+          "column_offset": 315,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3639
+        },
+        {
+          "cols": 14,
+          "column_offset": 329,
+          "index": 22,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3611
+        },
+        {
+          "cols": 14,
+          "column_offset": 343,
+          "index": 23,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3663
+        },
+        {
+          "cols": 14,
+          "column_offset": 357,
+          "index": 24,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3679
+        }
+      ],
+      "blocks": 25,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 371,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo11150.99.txt",
+      "pivot": true,
+      "rows": 88751,
+      "rows_per_block": 100,
+      "seed": 2586990195,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo11150.99.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 23,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1362
+        },
+        {
+          "cols": 14,
+          "column_offset": 23,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3640
+        },
+        {
+          "cols": 14,
+          "column_offset": 37,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3680
+        },
+        {
+          "cols": 14,
+          "column_offset": 51,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3615
+        },
+        {
+          "cols": 15,
+          "column_offset": 65,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3620
+        },
+        {
+          "cols": 14,
+          "column_offset": 80,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3637
+        },
+        {
+          "cols": 15,
+          "column_offset": 94,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3680
+        },
+        {
+          "cols": 14,
+          "column_offset": 109,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3690
+        },
+        {
+          "cols": 15,
+          "column_offset": 123,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3633
+        },
+        {
+          "cols": 14,
+          "column_offset": 138,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3616
+        },
+        {
+          "cols": 14,
+          "column_offset": 152,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3685
+        },
+        {
+          "cols": 14,
+          "column_offset": 166,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3679
+        },
+        {
+          "cols": 14,
+          "column_offset": 180,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3642
+        },
+        {
+          "cols": 15,
+          "column_offset": 194,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3678
+        },
+        {
+          "cols": 15,
+          "column_offset": 209,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3690
+        },
+        {
+          "cols": 14,
+          "column_offset": 224,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3653
+        },
+        {
+          "cols": 14,
+          "column_offset": 238,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3614
+        },
+        {
+          "cols": 14,
+          "column_offset": 252,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3691
+        },
+        {
+          "cols": 15,
+          "column_offset": 266,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3688
+        },
+        {
+          "cols": 14,
+          "column_offset": 281,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3630
+        },
+        {
+          "cols": 14,
+          "column_offset": 295,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3653
+        },
+        {
+          "cols": 15,
+          "column_offset": 309,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3628
+        },
+        {
+          "cols": 14,
+          "column_offset": 324,
+          "index": 22,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3650
+        },
+        {
+          "cols": 15,
+          "column_offset": 338,
+          "index": 23,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3667
+        },
+        {
+          "cols": 15,
+          "column_offset": 353,
+          "index": 24,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3693
+        }
+      ],
+      "blocks": 25,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 368,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo11177.98.txt",
+      "pivot": true,
+      "rows": 89114,
+      "rows_per_block": 100,
+      "seed": 30647696,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo11177.98.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 23,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1369
+        },
+        {
+          "cols": 14,
+          "column_offset": 23,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3632
+        },
+        {
+          "cols": 15,
+          "column_offset": 37,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3660
+        },
+        {
+          "cols": 15,
+          "column_offset": 52,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3638
+        },
+        {
+          "cols": 14,
+          "column_offset": 67,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3693
+        },
+        {
+          "cols": 14,
+          "column_offset": 81,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3663
+        },
+        {
+          "cols": 14,
+          "column_offset": 95,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3665
+        },
+        {
+          "cols": 14,
+          "column_offset": 109,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3682
+        },
+        {
+          "cols": 14,
+          "column_offset": 123,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3656
+        },
+        {
+          "cols": 14,
+          "column_offset": 137,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3657
+        },
+        {
+          "cols": 14,
+          "column_offset": 151,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3688
+        },
+        {
+          "cols": 14,
+          "column_offset": 165,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3659
+        },
+        {
+          "cols": 14,
+          "column_offset": 179,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3662
+        },
+        {
+          "cols": 15,
+          "column_offset": 193,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3669
+        },
+        {
+          "cols": 15,
+          "column_offset": 208,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3677
+        },
+        {
+          "cols": 14,
+          "column_offset": 223,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3677
+        },
+        {
+          "cols": 14,
+          "column_offset": 237,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3671
+        },
+        {
+          "cols": 15,
+          "column_offset": 251,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3670
+        },
+        {
+          "cols": 15,
+          "column_offset": 266,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3681
+        },
+        {
+          "cols": 15,
+          "column_offset": 281,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3670
+        }
+      ],
+      "blocks": 20,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 296,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo11248.99.txt",
+      "pivot": true,
+      "rows": 71039,
+      "rows_per_block": 100,
+      "seed": 523704909,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo11248.99.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 25,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1368
+        },
+        {
+          "cols": 14,
+          "column_offset": 25,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3648
+        },
+        {
+          "cols": 15,
+          "column_offset": 39,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3687
+        },
+        {
+          "cols": 14,
+          "column_offset": 54,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3619
+        },
+        {
+          "cols": 15,
+          "column_offset": 68,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3649
+        },
+        {
+          "cols": 15,
+          "column_offset": 83,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3660
+        },
+        {
+          "cols": 15,
+          "column_offset": 98,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3693
+        },
+        {
+          "cols": 15,
+          "column_offset": 113,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3684
+        },
+        {
+          "cols": 14,
+          "column_offset": 128,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3690
+        },
+        {
+          "cols": 14,
+          "column_offset": 142,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3602
+        },
+        {
+          "cols": 14,
+          "column_offset": 156,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3660
+        },
+        {
+          "cols": 14,
+          "column_offset": 170,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3675
+        },
+        {
+          "cols": 14,
+          "column_offset": 184,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3609
+        },
+        {
+          "cols": 14,
+          "column_offset": 198,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3629
+        },
+        {
+          "cols": 14,
+          "column_offset": 212,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3602
+        },
+        {
+          "cols": 14,
+          "column_offset": 226,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3670
+        },
+        {
+          "cols": 15,
+          "column_offset": 240,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3695
+        },
+        {
+          "cols": 14,
+          "column_offset": 255,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3613
+        },
+        {
+          "cols": 15,
+          "column_offset": 269,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3645
+        },
+        {
+          "cols": 15,
+          "column_offset": 284,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3642
+        },
+        {
+          "cols": 14,
+          "column_offset": 299,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3612
+        }
+      ],
+      "blocks": 21,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 313,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo11404.92.txt",
+      "pivot": true,
+      "rows": 74352,
+      "rows_per_block": 100,
+      "seed": 443566288,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo11404.92.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 25,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1377
+        },
+        {
+          "cols": 14,
+          "column_offset": 25,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3659
+        },
+        {
+          "cols": 14,
+          "column_offset": 39,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3671
+        },
+        {
+          "cols": 14,
+          "column_offset": 53,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3660
+        },
+        {
+          "cols": 14,
+          "column_offset": 67,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3646
+        },
+        {
+          "cols": 15,
+          "column_offset": 81,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3665
+        },
+        {
+          "cols": 15,
+          "column_offset": 96,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3629
+        },
+        {
+          "cols": 14,
+          "column_offset": 111,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3642
+        },
+        {
+          "cols": 15,
+          "column_offset": 125,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3628
+        },
+        {
+          "cols": 15,
+          "column_offset": 140,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3642
+        },
+        {
+          "cols": 15,
+          "column_offset": 155,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3645
+        },
+        {
+          "cols": 15,
+          "column_offset": 170,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3617
+        },
+        {
+          "cols": 15,
+          "column_offset": 185,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3690
+        },
+        {
+          "cols": 14,
+          "column_offset": 200,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3633
+        },
+        {
+          "cols": 15,
+          "column_offset": 214,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3699
+        },
+        {
+          "cols": 15,
+          "column_offset": 229,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3682
+        },
+        {
+          "cols": 14,
+          "column_offset": 244,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3626
+        },
+        {
+          "cols": 15,
+          "column_offset": 258,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3623
+        },
+        {
+          "cols": 14,
+          "column_offset": 273,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3615
+        },
+        {
+          "cols": 14,
+          "column_offset": 287,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3626
+        },
+        {
+          "cols": 15,
+          "column_offset": 301,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3641
+        },
+        {
+          "cols": 15,
+          "column_offset": 316,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3676
+        }
+      ],
+      "blocks": 22,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 331,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo7793.98.txt",
+      "pivot": true,
+      "rows": 77992,
+      "rows_per_block": 100,
+      "seed": 1980003965,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo7793.98.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 24,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1391
+        },
+        {
+          "cols": 15,
+          "column_offset": 24,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3602
+        },
+        {
+          "cols": 15,
+          "column_offset": 39,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3668
+        },
+        {
+          "cols": 14,
+          "column_offset": 54,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3637
+        },
+        {
+          "cols": 15,
+          "column_offset": 68,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3651
+        },
+        {
+          "cols": 14,
+          "column_offset": 83,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3680
+        },
+        {
+          "cols": 14,
+          "column_offset": 97,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3608
+        },
+        {
+          "cols": 14,
+          "column_offset": 111,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3698
+        },
+        {
+          "cols": 14,
+          "column_offset": 125,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3603
+        },
+        {
+          "cols": 14,
+          "column_offset": 139,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3644
+        },
+        {
+          "cols": 15,
+          "column_offset": 153,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3648
+        },
+        {
+          "cols": 15,
+          "column_offset": 168,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3677
+        },
+        {
+          "cols": 14,
+          "column_offset": 183,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3610
+        },
+        {
+          "cols": 14,
+          "column_offset": 197,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3605
+        },
+        {
+          "cols": 15,
+          "column_offset": 211,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3681
+        },
+        {
+          "cols": 14,
+          "column_offset": 226,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3666
+        },
+        {
+          "cols": 15,
+          "column_offset": 240,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3634
+        },
+        {
+          "cols": 14,
+          "column_offset": 255,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3632
+        },
+        {
+          "cols": 15,
+          "column_offset": 269,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3628
+        },
+        {
+          "cols": 14,
+          "column_offset": 284,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3693
+        }
+      ],
+      "blocks": 20,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 298,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo8778.90.txt",
+      "pivot": true,
+      "rows": 70656,
+      "rows_per_block": 100,
+      "seed": 3620218135,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo8778.90.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 24,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1397
+        },
+        {
+          "cols": 15,
+          "column_offset": 24,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3600
+        },
+        {
+          "cols": 15,
+          "column_offset": 39,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3602
+        },
+        {
+          "cols": 14,
+          "column_offset": 54,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3669
+        },
+        {
+          "cols": 14,
+          "column_offset": 68,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3666
+        },
+        {
+          "cols": 15,
+          "column_offset": 82,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3671
+        },
+        {
+          "cols": 15,
+          "column_offset": 97,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3637
+        },
+        {
+          "cols": 15,
+          "column_offset": 112,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3689
+        },
+        {
+          "cols": 15,
+          "column_offset": 127,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3600
+        },
+        {
+          "cols": 14,
+          "column_offset": 142,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3677
+        },
+        {
+          "cols": 14,
+          "column_offset": 156,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3694
+        },
+        {
+          "cols": 15,
+          "column_offset": 170,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3690
+        },
+        {
+          "cols": 14,
+          "column_offset": 185,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3641
+        },
+        {
+          "cols": 15,
+          "column_offset": 199,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3678
+        },
+        {
+          "cols": 15,
+          "column_offset": 214,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3690
+        },
+        {
+          "cols": 15,
+          "column_offset": 229,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3634
+        },
+        {
+          "cols": 15,
+          "column_offset": 244,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3688
+        },
+        {
+          "cols": 15,
+          "column_offset": 259,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3618
+        },
+        {
+          "cols": 15,
+          "column_offset": 274,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3689
+        },
+        {
+          "cols": 14,
+          "column_offset": 289,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3607
+        },
+        {
+          "cols": 14,
+          "column_offset": 303,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3625
+        },
+        {
+          "cols": 15,
+          "column_offset": 317,
+          "index": 21,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3600
+        },
+        {
+          "cols": 15,
+          "column_offset": 332,
+          "index": 22,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3634
+        },
+        {
+          "cols": 15,
+          "column_offset": 347,
+          "index": 23,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3688
+        },
+        {
+          "cols": 15,
+          "column_offset": 362,
+          "index": 24,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3659
+        }
+      ],
+      "blocks": 25,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 377,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo8779.88.txt",
+      "pivot": true,
+      "rows": 89043,
+      "rows_per_block": 100,
+      "seed": 3322275398,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo8779.88.graphml"
+    },
+    {
+      "base_seed": 20261120,
+      "block_reports": [
+        {
+          "cols": 23,
+          "column_offset": 0,
+          "index": 0,
+          "kind": "hard",
+          "max_row_width": 3,
+          "pivot": 1,
+          "rows": 1393
+        },
+        {
+          "cols": 15,
+          "column_offset": 23,
+          "index": 1,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3601
+        },
+        {
+          "cols": 14,
+          "column_offset": 38,
+          "index": 2,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3654
+        },
+        {
+          "cols": 15,
+          "column_offset": 52,
+          "index": 3,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3628
+        },
+        {
+          "cols": 15,
+          "column_offset": 67,
+          "index": 4,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3646
+        },
+        {
+          "cols": 14,
+          "column_offset": 82,
+          "index": 5,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3690
+        },
+        {
+          "cols": 14,
+          "column_offset": 96,
+          "index": 6,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3682
+        },
+        {
+          "cols": 14,
+          "column_offset": 110,
+          "index": 7,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3634
+        },
+        {
+          "cols": 14,
+          "column_offset": 124,
+          "index": 8,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3687
+        },
+        {
+          "cols": 15,
+          "column_offset": 138,
+          "index": 9,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3682
+        },
+        {
+          "cols": 14,
+          "column_offset": 153,
+          "index": 10,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3615
+        },
+        {
+          "cols": 15,
+          "column_offset": 167,
+          "index": 11,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3690
+        },
+        {
+          "cols": 14,
+          "column_offset": 182,
+          "index": 12,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3675
+        },
+        {
+          "cols": 14,
+          "column_offset": 196,
+          "index": 13,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3688
+        },
+        {
+          "cols": 15,
+          "column_offset": 210,
+          "index": 14,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3672
+        },
+        {
+          "cols": 14,
+          "column_offset": 225,
+          "index": 15,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3613
+        },
+        {
+          "cols": 15,
+          "column_offset": 239,
+          "index": 16,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3665
+        },
+        {
+          "cols": 15,
+          "column_offset": 254,
+          "index": 17,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3612
+        },
+        {
+          "cols": 14,
+          "column_offset": 269,
+          "index": 18,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3623
+        },
+        {
+          "cols": 14,
+          "column_offset": 283,
+          "index": 19,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3664
+        },
+        {
+          "cols": 14,
+          "column_offset": 297,
+          "index": 20,
+          "kind": "filler",
+          "max_row_width": 8,
+          "pivot": 0,
+          "rows": 3601
+        }
+      ],
+      "blocks": 21,
+      "blocks_range": [
+        20,
+        25
+      ],
+      "cols": 311,
+      "cols_per_block": 16,
+      "filler_cols_per_block": 12,
+      "filler_cols_range": [
+        14,
+        15
+      ],
+      "filler_max_row_width": 8,
+      "filler_rows_per_block": 3000,
+      "filler_rows_range": [
+        3600,
+        3700
+      ],
+      "hard_blocks": 1,
+      "hard_cols_per_block": 20,
+      "hard_cols_range": [
+        23,
+        25
+      ],
+      "hard_rows_per_block": 500,
+      "hard_rows_range": [
+        1350,
+        1400
+      ],
+      "known_solution_count_lower_bound": 1,
+      "max_row_width": 3,
+      "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/hybrid_tune_count20_E/grafo9497.85.txt",
+      "pivot": true,
+      "rows": 74415,
+      "rows_per_block": 100,
+      "seed": 1131825656,
+      "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo9497.85.graphml"
+    }
+  ],
+  "count": 20,
+  "generated_graphs": 20,
+  "graph_dir": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3",
+  "mode": "batch",
+  "pattern": "*.graphml"
+}

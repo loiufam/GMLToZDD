@@ -1,0 +1,11 @@
+experiment_id,instance,rows,cols,graph_vertices,graph_edges,dxz_status,dxz_solver_time_sec,dxd_threads,dxd_status,dxd_solver_time_sec,dxd_solutions,dxd_max_blocks,dyndxd_threads,dyndxd_status,dyndxd_solver_time_sec,dyndxd_solutions,dyndxd_max_blocks,target
+20261110_224723,grafo10350.96.txt,162090,750,96,125,,,,,,,,8,timeout,,,,
+20261110_224723,grafo10385.94.txt,164604,732,94,128,,,,,,,,8,timeout,,,,
+20261110_224723,grafo10901.94.txt,160270,735,94,132,,,,,,,,8,timeout,,,,
+20261110_224723,grafo11018.99.txt,184715,800,99,130,,,,,,,,8,timeout,,,,
+20261110_224723,grafo11025.94.txt,163745,750,94,130,,,,,,,,8,timeout,,,,
+20261110_224723,grafo11188.99.txt,182740,795,99,134,,,,,,,,8,timeout,,,,
+20261110_224723,grafo11257.91.txt,161990,750,91,129,,,,,,,,8,timeout,,,,
+20261110_224723,grafo6585.97.txt,183515,800,97,132,,,,,,,,8,timeout,,,,
+20261110_224723,grafo8348.99.txt,167725,760,99,133,,,,,,,,8,timeout,,,,
+20261110_224723,grafo8922.92.txt,144030,700,92,130,,,,,,,,8,timeout,,,,

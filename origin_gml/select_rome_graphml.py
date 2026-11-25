@@ -204,9 +204,9 @@ if __name__ == "__main__":
         default="../graphs_graphml/rome_3",
         help="Destination folder for selected GraphML files",
     )
-    parser.add_argument("--min-edges", type=int, default=50)
+    parser.add_argument("--min-edges", type=int, default=130)
     parser.add_argument("--max-edges", type=int, default=None)
-    parser.add_argument("--min-nodes", type=int, default=0)
+    parser.add_argument("--min-nodes", type=int, default=95)
     parser.add_argument("--max-nodes", type=int, default=None)
     parser.add_argument("--top-n", type=int, default=350)
     parser.add_argument(
@@ -243,6 +243,7 @@ if __name__ == "__main__":
         exclude = [
             "../graphs_graphml/rome_1",
             "../graphs_graphml/rome_2",
+            "../graphs_graphml/rome_3",
         ]
 
     select_random_graphs_from_csv(

@@ -1,0 +1,21 @@
+{
+  "base_seed": 20261120,
+  "blocks": 41,
+  "cols": 500,
+  "cols_per_block": 16,
+  "filler_cols_per_block": 12,
+  "filler_max_row_width": 8,
+  "filler_rows_per_block": 500,
+  "hard_blocks": 1,
+  "hard_cols_per_block": 20,
+  "hard_rows_per_block": 250,
+  "known_solution_count_lower_bound": 1,
+  "max_row_width": 3,
+  "output": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/test/hybrid_range_20261120/case01.txt",
+  "pivot": true,
+  "report": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/test/hybrid_range_20261120/case01.report.csv",
+  "rows": 20250,
+  "rows_per_block": 100,
+  "seed": 1943412068,
+  "source_graph": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/graphs_graphml/rome_3/grafo10028.96.graphml"
+}

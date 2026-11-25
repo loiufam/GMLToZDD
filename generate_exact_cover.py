@@ -1,16 +1,16 @@
 import networkx as nx
-import os
-import sys
-import subprocess
 import argparse
-import random
-import glob
 import csv
+import glob
 import hashlib
 import json
-from functools import lru_cache
 import math
+import os
+import random
 import shutil
+import subprocess
+import sys
+from functools import lru_cache
 from pathlib import Path
 
 from GMLParser import parse_graphml_to_in
@@ -255,10 +255,29 @@ MAX_EXTRA_SOLUTIONS_PER_BLOCK = 100  # 每块最多目标构造组数
 SOLUTION_BUILD_MAX_TRIES = 5000      # 单块构造尝试次数上限, 避免死循环
 
 # 初始分块数范围
-MIN_BLOCKS = 6
-MAX_BLOCKS = 10
-MAX_MATRIX_ROWS = 150_000
+MIN_BLOCKS = 8
+MAX_BLOCKS = 20
+MAX_MATRIX_ROWS = 220_000
 TARGET_BLOCK_NODES = 0
+MAX_GENERATED_ROW_WIDTH = 8
+MAX_COLUMN_OCCUPANCY_RATIO = 0.05
+MIN_GENERATED_ROWS = 1_000
+MIN_GENERATED_COLS = 400
+MIN_GENERATED_COMPONENTS = 8
+MAX_GENERATED_COMPONENTS = 20
+
+# CLI defaults. The block and extra-solution ranges have a separate,
+# larger default in --select-rome-dir mode; those values are resolved in
+# main() after parsing the selected input mode.
+DEFAULT_SEED = 20261114
+DEFAULT_MIN_BLOCKS = MIN_BLOCKS
+DEFAULT_MAX_BLOCKS = MAX_BLOCKS
+DEFAULT_MIN_EXTRA_SOLUTIONS = MIN_EXTRA_SOLUTIONS_PER_BLOCK
+DEFAULT_MAX_EXTRA_SOLUTIONS = MAX_EXTRA_SOLUTIONS_PER_BLOCK
+DEFAULT_AUTO_MIN_BLOCKS = 10
+DEFAULT_AUTO_MAX_BLOCKS = 10
+DEFAULT_AUTO_MIN_EXTRA_SOLUTIONS = 3600
+DEFAULT_AUTO_MAX_EXTRA_SOLUTIONS = 4000
 
 
 def _solution_from_zdd_rows(universe, zdd_rows_local, rng):
@@ -290,7 +309,7 @@ def _solution_from_zdd_rows(universe, zdd_rows_local, rng):
     return chosen
 
 
-def _solution_from_partition(universe, rng):
+def _solution_from_partition(universe, rng, max_row_width=None):
     """
     把 universe 随机打散后切成若干段, 每段作为解的一行。
     天然满足"每列恰好覆盖一次"。返回 list[list[int]]。
@@ -301,12 +320,28 @@ def _solution_from_partition(universe, rng):
     rng.shuffle(cols)
     n = len(cols)
 
-    # 随机选划分块数 k ∈ [1, n], 偏向 2 ~ sqrt(n)*2 之间的中等粒度
-    upper = max(2, min(n, int(n ** 0.5) * 2 + 1))
-    k = rng.randint(1, upper) if n > 1 else 1
+    if max_row_width is not None:
+        if max_row_width < 1:
+            raise ValueError("max_row_width must be positive")
+        lower = max(1, math.ceil(n / max_row_width))
+        upper = max(lower, min(n, max(lower, int(n ** 0.5) * 2 + 1)))
+    else:
+        lower = 1
+        upper = max(2, min(n, int(n ** 0.5) * 2 + 1))
+    k = rng.randint(lower, upper) if n > 1 else 1
 
     # 随机生成 k-1 个切点, 得到 k 段
-    if k == 1:
+    if max_row_width is not None:
+        # Balanced chunks enforce a hard upper bound on row width, preventing
+        # individual columns from becoming high-frequency after expansion.
+        base_size, remainder = divmod(n, k)
+        parts_idx = []
+        cursor = 0
+        for index in range(k):
+            size = base_size + (1 if index < remainder else 0)
+            parts_idx.append((cursor, cursor + size))
+            cursor += size
+    elif k == 1:
         parts_idx = [(0, n)]
     else:
         cuts = sorted(rng.sample(range(1, n), k - 1))
@@ -354,7 +389,15 @@ def _solution_key(solution):
     return tuple(sorted(tuple(sorted(row)) for row in solution if row))
 
 
-def build_extra_exact_cover_rows(zdd_rows_local, seen_frozensets, rng):
+def build_extra_exact_cover_rows(
+    zdd_rows_local,
+    seen_frozensets,
+    rng,
+    target_solutions=None,
+    max_row_width=None,
+    use_zdd_rows=True,
+    enumerate_fallback=True,
+):
     """
     为一个分块构造额外的精确覆盖解, 把每组解的每一行作为独立行返回。
 
@@ -385,8 +428,16 @@ def build_extra_exact_cover_rows(zdd_rows_local, seen_frozensets, rng):
         return [], stats
     stats["universe_size"] = len(universe)
 
-    target = rng.randint(MIN_EXTRA_SOLUTIONS_PER_BLOCK,
-                         MAX_EXTRA_SOLUTIONS_PER_BLOCK)
+    target = (
+        target_solutions
+        if target_solutions is not None
+        else rng.randint(
+            MIN_EXTRA_SOLUTIONS_PER_BLOCK,
+            MAX_EXTRA_SOLUTIONS_PER_BLOCK,
+        )
+    )
+    if target < 1:
+        raise ValueError("target_solutions must be positive")
     stats["target_solutions"] = target
 
     extra_local_rows = []
@@ -425,16 +476,22 @@ def build_extra_exact_cover_rows(zdd_rows_local, seen_frozensets, rng):
     # 两种随机构造方法交替使用, 提高行列分布多样性
     while len(seen_solutions) < target and tries < SOLUTION_BUILD_MAX_TRIES:
         tries += 1
-        use_zdd_based = (tries % 2 == 0) and len(zdd_rows_local) > 0
+        use_zdd_based = (
+            use_zdd_rows
+            and (tries % 2 == 0)
+            and len(zdd_rows_local) > 0
+        )
         if use_zdd_based:
             solution = _solution_from_zdd_rows(universe, zdd_rows_local, rng)
         else:
-            solution = _solution_from_partition(universe, rng)
+            solution = _solution_from_partition(
+                universe, rng, max_row_width=max_row_width
+            )
         add_solution(solution)
 
     # 随机构造对小 universe 可能长期重复。枚举集合划分作为确定性兜底,
     # 从而在可行范围内稳定达到每块至少 51 个不同解。
-    if len(seen_solutions) < target:
+    if enumerate_fallback and len(seen_solutions) < target:
         for solution in _iter_set_partitions(universe):
             add_solution(solution)
             if len(seen_solutions) >= target:
@@ -858,13 +915,17 @@ def matrix_replication_count(args, stats):
     for copies in range(args.min_replications, args.max_replications + 1):
         matrix_rows = stats["matrix_rows"] * copies
         matrix_cols = stats["matrix_cols"] * copies
+        valid_components = stats["valid_components"] * copies
         if matrix_rows > args.matrix_rows_max:
-            return None
+            break
         if matrix_cols > args.matrix_cols_max:
-            return None
+            break
+        if valid_components > args.max_components:
+            break
         if (
             matrix_rows >= args.matrix_rows_min
             and matrix_cols >= args.matrix_cols_min
+            and valid_components >= args.min_components
             and stats["solution_count"] ** copies >= args.min_solution_count
         ):
             return copies
@@ -872,8 +933,13 @@ def matrix_replication_count(args, stats):
     return None
 
 
-def replicate_matrix_file(matrix_path, copies):
-    """把一个稀疏矩阵以互不重叠的新列空间复制 copies 次。"""
+def replicate_matrix_file(matrix_path, copies, seed=None):
+    """
+    把稀疏矩阵复制 copies 次，并为每个副本独立打乱行顺序。
+
+    副本内部的行集合和列结构保持不变，但副本之间使用不同的列偏移。
+    同一随机种子和同一基础矩阵会产生相同的行排列。
+    """
     if copies <= 0:
         raise ValueError("matrix replication count must be positive")
     if copies == 1:
@@ -893,13 +959,16 @@ def replicate_matrix_file(matrix_path, copies):
             f"{matrix_path}: header declares {num_rows} rows, read {len(rows)}"
         )
 
+    rng = random.Random(seed)
     replicated_rows = []
     for copy_index in range(copies):
         column_offset = copy_index * num_cols
-        replicated_rows.extend(
+        copy_rows = [
             [column + column_offset for column in row]
             for row in rows
-        )
+        ]
+        rng.shuffle(copy_rows)
+        replicated_rows.extend(copy_rows)
 
     write_matrix(replicated_rows, num_cols * copies, matrix_path)
 
@@ -910,6 +979,7 @@ def _matrix_profile_score(
     target_cols,
     target_area_share,
     target_solution_log10,
+    copies=1,
 ):
     row_distance = abs(
         math.log(max(stats["matrix_rows"], 1) / max(target_rows, 1))
@@ -917,9 +987,10 @@ def _matrix_profile_score(
     col_distance = abs(
         math.log(max(stats["matrix_cols"], 1) / max(target_cols, 1))
     )
-    area_distance = abs(
-        stats["largest_component_area_share"] - target_area_share
+    base_area_share = (
+        stats["largest_component_area_share"] * copies
     )
+    area_distance = abs(base_area_share - target_area_share)
     component_distance = abs(stats["valid_components"] - 9) / 9.0
     solution_distance = abs(
         stats["solution_log10"] - target_solution_log10
@@ -933,23 +1004,82 @@ def _matrix_profile_score(
     )
 
 
-def _matrix_meets_shape_profile(args, stats):
+def _matrix_meets_shape_profile(args, stats, copies=1):
+    # Replication adds identical copies in disjoint column spaces.  Component
+    # counts scale by ``copies``; the largest component's share returns to its
+    # base-matrix value after multiplying the final share by ``copies``.
+    base_area_share = (
+        stats["largest_component_area_share"] * copies
+    )
     return (
         args.matrix_rows_min <= stats["matrix_rows"] <= args.matrix_rows_max
         and args.matrix_cols_min <= stats["matrix_cols"] <= args.matrix_cols_max
         and args.min_components <= stats["valid_components"] <= args.max_components
         and args.min_largest_area_share
-        <= stats["largest_component_area_share"]
+        <= base_area_share
         <= args.max_largest_area_share
         and stats["unique_rows"]
     )
 
 
-def _matrix_meets_profile(args, stats):
+def _matrix_meets_profile(args, stats, copies=1):
     return (
-        _matrix_meets_shape_profile(args, stats)
+        _matrix_meets_shape_profile(args, stats, copies)
         and stats["meets_solution_target"]
     )
+
+
+def _matrix_profile_rejection_reasons(args, stats, copies=1):
+    """Return human-readable reasons for a failed matrix profile."""
+    reasons = []
+    if not (
+        args.matrix_rows_min
+        <= stats["matrix_rows"]
+        <= args.matrix_rows_max
+    ):
+        reasons.append(
+            f"rows={stats['matrix_rows']} outside "
+            f"[{args.matrix_rows_min}, {args.matrix_rows_max}]"
+        )
+    if not (
+        args.matrix_cols_min
+        <= stats["matrix_cols"]
+        <= args.matrix_cols_max
+    ):
+        reasons.append(
+            f"cols={stats['matrix_cols']} outside "
+            f"[{args.matrix_cols_min}, {args.matrix_cols_max}]"
+        )
+    if not (
+        args.min_components
+        <= stats["valid_components"]
+        <= args.max_components
+    ):
+        reasons.append(
+            f"components={stats['valid_components']} outside "
+            f"[{args.min_components}, {args.max_components}]"
+        )
+    base_area_share = (
+        stats["largest_component_area_share"] * copies
+    )
+    if not (
+        args.min_largest_area_share
+        <= base_area_share
+        <= args.max_largest_area_share
+    ):
+        reasons.append(
+            f"base_largest_share={base_area_share:.6f} outside "
+            f"[{args.min_largest_area_share}, "
+            f"{args.max_largest_area_share}]"
+        )
+    if not stats["unique_rows"]:
+        reasons.append("duplicate rows")
+    if not stats["meets_solution_target"]:
+        reasons.append(
+            f"log10_solutions={stats['solution_log10']:.3f} below "
+            f"{args.min_solution_log10}"
+        )
+    return reasons
 
 
 def _public_matrix_stats(stats):
@@ -1093,6 +1223,12 @@ def select_and_generate_topology_cases(args, zdd_engine_bin):
             base_stats = _public_matrix_stats(stats)
             copies = matrix_replication_count(args, stats)
             if copies is None:
+                print(
+                    f"[auto-select] {candidate['name']} seed={seed}: "
+                    "no replication count satisfies row/column/component/"
+                    "solution bounds; candidate retained but not selected",
+                    file=sys.stderr,
+                )
                 stats.update(
                     {
                         "meets_solution_target": False,
@@ -1102,7 +1238,7 @@ def select_and_generate_topology_cases(args, zdd_engine_bin):
                 meets_profile = False
                 profile_score = float("inf")
             else:
-                replicate_matrix_file(matrix_path, copies)
+                replicate_matrix_file(matrix_path, copies, seed=seed)
                 final_stats = analyze_matrix_structure(matrix_path)
                 final_stats.update(
                     {
@@ -1123,13 +1259,16 @@ def select_and_generate_topology_cases(args, zdd_engine_bin):
                 final_stats["solution_log10"] = math.log10(
                     final_stats["solution_count"]
                 )
-                meets_profile = _matrix_meets_profile(args, final_stats)
+                meets_profile = _matrix_meets_profile(
+                    args, final_stats, copies
+                )
                 profile_score = _matrix_profile_score(
                     final_stats,
                     args.target_matrix_rows,
                     args.target_matrix_cols,
                     args.target_area_share,
                     args.min_solution_log10,
+                    copies,
                 )
                 stats = final_stats
             seed_results.append(
@@ -1156,6 +1295,20 @@ def select_and_generate_topology_cases(args, zdd_engine_bin):
                 "the hard matrix profile; skip",
                 file=sys.stderr,
             )
+            for result in seed_results:
+                copies = int(result.get("replications", 0) or 0)
+                if copies <= 0:
+                    reasons = ["no feasible replication count"]
+                else:
+                    reasons = _matrix_profile_rejection_reasons(
+                        args, result, copies
+                    )
+                print(
+                    f"[auto-select]   seed={result['seed']} "
+                    f"copies={copies}: "
+                    + ("; ".join(reasons) if reasons else "profile failed"),
+                    file=sys.stderr,
+                )
             continue
         best = min(
             eligible,
@@ -1335,6 +1488,792 @@ def select_and_generate_topology_cases(args, zdd_engine_bin):
     return 0 if len(selected) == args.select_count else 2
 
 
+def _all_input_paths(source_dir):
+    """Return all directly contained .graphml/.in files with unique stems."""
+    supported_suffixes = {".graphml", ".in"}
+    paths = sorted(
+        path
+        for path in source_dir.iterdir()
+        if path.is_file() and path.suffix.lower() in supported_suffixes
+    )
+    by_stem = {}
+    for path in paths:
+        previous = by_stem.get(path.stem)
+        if previous is not None:
+            raise ValueError(
+                f"duplicate graph name {path.stem!r}: "
+                f"{previous.name} and {path.name}"
+            )
+        by_stem[path.stem] = path
+    return paths
+
+
+def _read_matrix_dimensions(matrix_path):
+    with open(matrix_path, "r", encoding="utf-8") as stream:
+        header = stream.readline().split()
+    if len(header) < 2:
+        raise ValueError(f"{matrix_path}: invalid matrix header")
+    return int(header[1]), int(header[0])
+
+
+def _all_mode_replication_count(args, matrix_rows, matrix_cols):
+    """Choose a best-effort shape replication without rejecting the matrix."""
+    first_fitting = None
+    minimum_copies = None
+    for copies in range(args.min_replications, args.max_replications + 1):
+        replicated_rows = matrix_rows * copies
+        replicated_cols = matrix_cols * copies
+        if (
+            replicated_rows > args.matrix_rows_max
+            or replicated_cols > args.matrix_cols_max
+        ):
+            break
+        if minimum_copies is None:
+            minimum_copies = copies
+        if (
+            replicated_rows >= args.matrix_rows_min
+            and replicated_cols >= args.matrix_cols_min
+        ):
+            first_fitting = copies
+            break
+    if first_fitting is not None:
+        return first_fitting
+    if minimum_copies is not None:
+        return minimum_copies
+    return 1
+
+
+def convert_all_graphml_cases(args, zdd_engine_bin):
+    """Convert every supported graph in a directory without profile filtering."""
+    source_dir = Path(args.all).resolve()
+    if not source_dir.is_dir():
+        raise ValueError(f"GraphML directory not found: {source_dir}")
+
+    source_paths = _all_input_paths(source_dir)
+    if not source_paths:
+        print(
+            f"[all] no .graphml or .in files found in {source_dir}",
+            file=sys.stderr,
+        )
+        return 2
+
+    output_dir = Path(args.output).resolve()
+    input_dir = output_dir / "inputs"
+    matrix_dir = output_dir / "matrices"
+    temp_root = output_dir / "temp"
+    for directory in (input_dir, matrix_dir, temp_root):
+        directory.mkdir(parents=True, exist_ok=True)
+
+    print(
+        f"[all] converting {len(source_paths)} graphs from {source_dir} "
+        f"without topology/profile filtering"
+    )
+    results = []
+    for index, source_path in enumerate(source_paths, start=1):
+        name = source_path.stem
+        input_path = input_dir / f"{name}.in"
+        matrix_path = matrix_dir / f"{name}.txt"
+        temp_dir = temp_root / name
+        temp_dir.mkdir(parents=True, exist_ok=True)
+
+        result = {
+            "index": index,
+            "name": name,
+            "source": str(source_path),
+            "input": str(input_path),
+            "matrix": str(matrix_path),
+            "nodes": "",
+            "edges": "",
+            "base_matrix_rows": "",
+            "base_matrix_cols": "",
+            "replications": "",
+            "matrix_rows": "",
+            "matrix_cols": "",
+            "size_profile_met": "",
+            "status": "failed",
+            "error": "",
+        }
+        print(f"\n[all] {index}/{len(source_paths)} {name}")
+        try:
+            if source_path.suffix.lower() == ".graphml":
+                parse_graphml_to_in(str(source_path), str(input_path))
+            else:
+                shutil.copy2(source_path, input_path)
+
+            graph, total_nodes = read_graph(input_path)
+            result["nodes"] = total_nodes
+            result["edges"] = graph.number_of_edges()
+
+            # Reset for every graph so --seed alone determines all random choices.
+            random.seed(args.seed)
+            generated_path = process_single_task(
+                str(input_path),
+                zdd_engine_bin,
+                str(temp_dir),
+                str(matrix_dir),
+                zdd_seed=args.seed,
+            )
+            if not generated_path:
+                result["error"] = "generator produced no matrix"
+            else:
+                base_rows, base_cols = _read_matrix_dimensions(generated_path)
+                copies = _all_mode_replication_count(args, base_rows, base_cols)
+                replicate_matrix_file(
+                    generated_path, copies, seed=args.seed
+                )
+                matrix_rows, matrix_cols = _read_matrix_dimensions(generated_path)
+                size_profile_met = (
+                    args.matrix_rows_min <= matrix_rows <= args.matrix_rows_max
+                    and args.matrix_cols_min
+                    <= matrix_cols
+                    <= args.matrix_cols_max
+                )
+                result.update(
+                    {
+                        "matrix": str(Path(generated_path).resolve()),
+                        "base_matrix_rows": base_rows,
+                        "base_matrix_cols": base_cols,
+                        "replications": copies,
+                        "matrix_rows": matrix_rows,
+                        "matrix_cols": matrix_cols,
+                        "size_profile_met": size_profile_met,
+                        "status": "generated",
+                    }
+                )
+        except Exception as exc:
+            result["error"] = f"{type(exc).__name__}: {exc}"
+            print(f"[all] {name} failed: {result['error']}", file=sys.stderr)
+        results.append(result)
+
+    generated_count = sum(item["status"] == "generated" for item in results)
+    report_path = output_dir / "all_report.csv"
+    report_fields = [
+        "index",
+        "name",
+        "source",
+        "input",
+        "matrix",
+        "nodes",
+        "edges",
+        "base_matrix_rows",
+        "base_matrix_cols",
+        "replications",
+        "matrix_rows",
+        "matrix_cols",
+        "size_profile_met",
+        "status",
+        "error",
+    ]
+    with report_path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=report_fields)
+        writer.writeheader()
+        writer.writerows(results)
+
+    manifest = {
+        "mode": "all",
+        "source_dir": str(source_dir),
+        "output_dir": str(output_dir),
+        "zdd_engine": str(Path(zdd_engine_bin).resolve()),
+        "zdd_engine_sha256": hashlib.sha256(
+            Path(zdd_engine_bin).read_bytes()
+        ).hexdigest(),
+        "input_count": len(source_paths),
+        "generated_count": generated_count,
+        "failed_count": len(source_paths) - generated_count,
+        "report": str(report_path),
+        "criteria": {
+            "seed": args.seed,
+            "min_blocks": args.min_blocks,
+            "max_blocks": args.max_blocks,
+            "target_block_size": args.target_block_size,
+            "min_extra_solutions": args.min_extra_solutions,
+            "max_extra_solutions": args.max_extra_solutions,
+            "zdd_safety_limit": args.zdd_safety_limit,
+            "max_rows": args.max_rows,
+            "matrix_rows": [
+                args.matrix_rows_min,
+                args.matrix_rows_max,
+            ],
+            "matrix_cols": [
+                args.matrix_cols_min,
+                args.matrix_cols_max,
+            ],
+            "replications": [
+                args.min_replications,
+                args.max_replications,
+            ],
+            "matrix_profile_is_advisory": True,
+        },
+    }
+    with (output_dir / "all_manifest.json").open(
+        "w", encoding="utf-8"
+    ) as stream:
+        json.dump(manifest, stream, indent=2, ensure_ascii=False)
+
+    print(
+        f"\n[all] generated {generated_count}/{len(source_paths)} matrices; "
+        f"report: {report_path}"
+    )
+    return 0 if generated_count == len(source_paths) else 2
+
+
+def _run_zdd_component(
+    graph,
+    nodes,
+    zdd_engine_bin,
+    temp_dir,
+    prefix,
+    zdd_seed,
+):
+    """Call the ZDD engine for one disjoint graph segment."""
+    if len(nodes) < 3:
+        return None
+    subgraph = graph.subgraph(nodes).copy()
+    if subgraph.number_of_edges() == 0:
+        return None
+
+    os.makedirs(temp_dir, exist_ok=True)
+    edges_file = export_subgraph_for_zdd(
+        subgraph, nodes, prefix, temp_dir
+    )
+    dump_path = os.path.join(temp_dir, "sample.zdd")
+    if os.path.exists(dump_path):
+        os.remove(dump_path)
+    environment = os.environ.copy()
+    environment["ZDD_SEED"] = str(zdd_seed)
+    try:
+        subprocess.run(
+            [zdd_engine_bin, edges_file],
+            cwd=temp_dir,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=300,
+            env=environment,
+        )
+    except (subprocess.SubprocessError, OSError):
+        return None
+    if not os.path.exists(dump_path):
+        return None
+    rows, overflowed = parse_zdd_to_rows(dump_path)
+    if overflowed or not rows:
+        return None
+    local_cols = max(
+        (column for row in rows for column in row),
+        default=0,
+    )
+    if local_cols == 0:
+        return None
+    return {
+        "nodes": sorted(nodes),
+        "base_rows": rows,
+        "base_cols": local_cols,
+    }
+
+
+def _allocate_balanced_targets(total, count, rng, spread=0):
+    """Allocate an integer total across components with optional jitter."""
+    base, remainder = divmod(total, count)
+    values = [
+        base + (1 if index < remainder else 0)
+        for index in range(count)
+    ]
+    if spread > 0:
+        for index in range(count):
+            values[index] = max(
+                1, values[index] + rng.randint(-spread, spread)
+            )
+    deficit = total - sum(values)
+    if deficit > 0:
+        for index in range(deficit):
+            values[index % count] += 1
+    return values
+
+
+def _normalized_component_fingerprint(rows):
+    columns = sorted({column for row in rows for column in row})
+    remap = {
+        column: index for index, column in enumerate(columns)
+    }
+    normalized = sorted(
+        tuple(sorted(remap[column] for column in row))
+        for row in rows
+    )
+    return hashlib.sha256(
+        json.dumps(normalized, separators=(",", ":")).encode("ascii")
+    ).hexdigest()
+
+
+def _expand_sparse_component(
+    component_index,
+    base_rows,
+    base_cols,
+    target_rows,
+    target_cols,
+    column_offset,
+    rng,
+    max_row_width,
+    max_column_ratio,
+):
+    """
+    Expand one ZDD-derived component without connecting it to other components.
+
+    New columns are introduced only in this component's disjoint global column
+    interval. Rows are balanced exact-cover partitions, so no row becomes wide
+    and every generated partition remains a valid exact cover solution.
+    """
+    width_limit = max(
+        2,
+        min(
+            max_row_width,
+            int(target_cols * max_column_ratio),
+        ),
+    )
+    if target_cols < base_cols + 3:
+        raise ValueError("expanded component needs three synthetic columns")
+    universe = set(range(1, target_cols + 1))
+    rows = set()
+
+    # Keep sparse ZDD paths as structural seed rows. Wide paths are rejected so
+    # one column cannot dominate after the synthetic expansion.
+    for row in base_rows:
+        sparse_row = tuple(
+            sorted(set(row))
+        )
+        if sparse_row and len(sparse_row) <= width_limit:
+            rows.add(sparse_row)
+
+    # A low-frequency pivot keeps at least one branch Dyn-friendly: covering it
+    # removes one pivot row and very few tree edges, while the remaining active
+    # graph is still large enough to be expensive for BFS.
+    pivot_column = target_cols
+    bridge_column = target_cols - 1
+    connector_column = target_cols - 2
+    pivot_row = tuple(sorted((bridge_column, pivot_column)))
+    connector_row = tuple(sorted((connector_column, bridge_column)))
+    rows.add(pivot_row)
+    rows.add(connector_row)
+    partition_universe = universe - {pivot_column, bridge_column}
+
+    solution_rounds = 0
+    seen_solutions = set()
+    attempts = 0
+    stale_attempts = 0
+    stale_limit = max(2_000, target_rows // 2)
+    attempt_limit = max(10_000, target_rows * 4)
+    while (
+        len(rows) < target_rows
+        and attempts < attempt_limit
+        and stale_attempts < stale_limit
+    ):
+        attempts += 1
+        partition = _solution_from_partition(
+            partition_universe, rng, max_row_width=width_limit
+        )
+        key = tuple(
+            sorted(tuple(sorted(part)) for part in partition if part)
+        )
+        if not key or key in seen_solutions:
+            stale_attempts += 1
+            continue
+        seen_solutions.add(key)
+        solution_rounds += 1
+        before = len(rows)
+        for part in partition:
+            if part:
+                rows.add(tuple(sorted(part)))
+        stale_attempts = 0 if len(rows) > before else stale_attempts + 1
+
+    if len(rows) < target_rows:
+        raise RuntimeError(
+            f"component {component_index}: generated only {len(rows)} "
+            f"rows, target {target_rows}"
+        )
+
+    global_rows = [
+        [column + column_offset for column in row]
+        for row in sorted(rows)
+    ]
+    return {
+        "rows": global_rows,
+        "target_cols": target_cols,
+        "width_limit": width_limit,
+        "solution_rounds": solution_rounds,
+        "fingerprint": _normalized_component_fingerprint(global_rows),
+    }
+
+
+def _matrix_density_stats(rows, num_cols):
+    column_frequency = [0] * (num_cols + 1)
+    maximum_row_width = 0
+    for row in rows:
+        maximum_row_width = max(maximum_row_width, len(row))
+        for column in row:
+            column_frequency[column] += 1
+    maximum_column_frequency = max(column_frequency, default=0)
+    return {
+        "rows": len(rows),
+        "cols": num_cols,
+        "max_row_width": maximum_row_width,
+        "max_column_frequency": maximum_column_frequency,
+        "max_column_occupancy_ratio": (
+            maximum_column_frequency / len(rows) if rows else 1.0
+        ),
+        "unique_rows": len(rows) == len(
+            {tuple(sorted(row)) for row in rows}
+        ),
+    }
+
+
+def generate_component_preserving_matrix(
+    graphml_path,
+    output_path,
+    zdd_engine_bin,
+    temp_root,
+    seed,
+    target_rows,
+    target_cols,
+    min_components,
+    max_components,
+    max_row_width,
+    max_column_ratio,
+):
+    """Generate one sparse matrix from ZDD components plus internal expansion."""
+    rng = random.Random(seed)
+    input_path = Path(temp_root) / f"{Path(graphml_path).stem}.in"
+    parse_graphml_to_in(str(graphml_path), str(input_path))
+    graph, total_nodes = read_graph(input_path)
+    clean_graph = nx.Graph(graph)
+    clean_graph.remove_edges_from(nx.selfloop_edges(clean_graph))
+    if total_nodes < min_components * 3:
+        raise ValueError(
+            f"{Path(graphml_path).name}: too few nodes for "
+            f"{min_components} components"
+        )
+
+    order = min_fill_tree_decomposition_order(clean_graph)
+    if len(order) < total_nodes:
+        order.extend(sorted(set(clean_graph.nodes) - set(order)))
+    desired_components = rng.randint(min_components, max_components)
+
+    base_size, remainder = divmod(len(order), desired_components)
+    segments = []
+    cursor = 0
+    for index in range(desired_components):
+        size = base_size + (1 if index < remainder else 0)
+        segments.append(order[cursor:cursor + size])
+        cursor += size
+
+    bases = []
+    components_dir = Path(temp_root) / Path(graphml_path).stem
+    for index, nodes in enumerate(segments):
+        print(
+            f"  [ZDD component {len(bases) + 1}/{desired_components}] "
+            f"nodes={len(nodes)}"
+        )
+        component = _run_zdd_component(
+            clean_graph,
+            nodes,
+            zdd_engine_bin,
+            components_dir / f"base_{index}",
+            f"{Path(graphml_path).stem}_base_{index}",
+            seed + index,
+        )
+        if component is not None:
+            bases.append(component)
+
+    # If failed segments leave fewer than the required component count, call
+    # the ZDD engine again on new connected candidate subsets.
+    rescue_attempt = 0
+    rescue_limit = max(32, desired_components * 4)
+    while len(bases) < min_components and rescue_attempt < rescue_limit:
+        rescue_attempt += 1
+        minimum_size = max(6, len(order) // (desired_components * 3))
+        maximum_size = max(
+            minimum_size + 1,
+            len(order) // max(2, desired_components),
+        )
+        size = rng.randint(
+            minimum_size,
+            min(len(order), maximum_size),
+        )
+        start = rng.randrange(len(order))
+        nodes = order[start:start + size]
+        if len(nodes) < minimum_size:
+            nodes = order[-minimum_size:]
+        component = _run_zdd_component(
+            clean_graph,
+            nodes,
+            zdd_engine_bin,
+            components_dir / f"rescue_{rescue_attempt}",
+            f"{Path(graphml_path).stem}_rescue_{rescue_attempt}",
+            seed + desired_components + rescue_attempt,
+        )
+        if component is not None:
+            bases.append(component)
+
+    if not (min_components <= len(bases) <= max_components):
+        raise RuntimeError(
+            f"{Path(graphml_path).name}: ZDD produced {len(bases)} "
+            f"components, expected [{min_components}, {max_components}]"
+        )
+
+    component_count = len(bases)
+    minimum_total_cols = max(target_cols, MIN_GENERATED_COLS)
+    component_col_targets = _allocate_balanced_targets(
+        minimum_total_cols,
+        component_count,
+        rng,
+        spread=4,
+    )
+    for index, component in enumerate(bases):
+        component_col_targets[index] = max(
+            component_col_targets[index],
+            component["base_cols"],
+        )
+    while sum(component_col_targets) < minimum_total_cols:
+        component_col_targets[rng.randrange(component_count)] += 1
+
+    minimum_total_rows = max(target_rows, MIN_GENERATED_ROWS)
+    component_row_targets = _allocate_balanced_targets(
+        minimum_total_rows,
+        component_count,
+        rng,
+        spread=max(32, minimum_total_rows // (component_count * 20)),
+    )
+    while sum(component_row_targets) < minimum_total_rows:
+        component_row_targets[rng.randrange(component_count)] += 1
+
+    global_rows = []
+    column_offset = 0
+    fingerprints = set()
+    component_reports = []
+    for index, component in enumerate(bases):
+        target_component_cols = component_col_targets[index]
+        expanded = None
+        candidate_cols = target_component_cols
+        for retry in range(8):
+            try:
+                candidate = _expand_sparse_component(
+                    index,
+                    component["base_rows"],
+                    component["base_cols"],
+                    component_row_targets[index],
+                    candidate_cols,
+                    column_offset,
+                    rng,
+                    max_row_width,
+                    max_column_ratio,
+                )
+            except RuntimeError:
+                candidate_cols = max(
+                    candidate_cols + 1,
+                    math.ceil(candidate_cols * 1.5),
+                )
+                continue
+            if candidate["fingerprint"] not in fingerprints:
+                expanded = candidate
+                break
+            candidate_cols = max(
+                candidate_cols + 1,
+                math.ceil(candidate_cols * 1.25),
+            )
+        if expanded is None:
+            raise RuntimeError(
+                f"component {index}: could not avoid duplicate component"
+            )
+        fingerprints.add(expanded["fingerprint"])
+        global_rows.extend(expanded["rows"])
+        component_reports.append(
+            {
+                "index": index,
+                "base_nodes": len(component["nodes"]),
+                "base_rows": len(component["base_rows"]),
+                "base_cols": component["base_cols"],
+                "expanded_rows": len(expanded["rows"]),
+                "expanded_cols": expanded["target_cols"],
+                "max_row_width": expanded["width_limit"],
+                "cover_solution_rounds": expanded["solution_rounds"],
+                "fingerprint": expanded["fingerprint"],
+            }
+        )
+        column_offset += expanded["target_cols"]
+
+    rng.shuffle(global_rows)
+    stats = _matrix_density_stats(global_rows, column_offset)
+    if stats["rows"] < MIN_GENERATED_ROWS:
+        raise RuntimeError(
+            f"only {stats['rows']} rows, minimum {MIN_GENERATED_ROWS}"
+        )
+    if stats["cols"] < MIN_GENERATED_COLS:
+        raise RuntimeError(
+            f"only {stats['cols']} columns, minimum {MIN_GENERATED_COLS}"
+        )
+    if not stats["unique_rows"]:
+        raise RuntimeError("generated duplicate rows")
+    if stats["max_column_occupancy_ratio"] > max_column_ratio:
+        raise RuntimeError(
+            "column density exceeded: "
+            f"{stats['max_column_occupancy_ratio']:.4f} > "
+            f"{max_column_ratio:.4f}"
+        )
+
+    write_matrix(global_rows, column_offset, str(output_path))
+    structure = analyze_matrix_structure(output_path)
+    if not (
+        min_components
+        <= structure["valid_components"]
+        <= max_components
+    ):
+        raise RuntimeError(
+            f"final matrix has {structure['valid_components']} components, "
+            f"expected [{min_components}, {max_components}]"
+        )
+    component_digests = set()
+    for row_ids in structure["_component_row_ids"].values():
+        rows = [structure["_row_cols"][row_id] for row_id in row_ids]
+        component_digests.add(_normalized_component_fingerprint(rows))
+    if len(component_digests) != structure["valid_components"]:
+        raise RuntimeError("two final components are structurally identical")
+
+    return {
+        "graphml": str(Path(graphml_path).resolve()),
+        "matrix": str(Path(output_path).resolve()),
+        "components": structure["valid_components"],
+        "rows": stats["rows"],
+        "cols": stats["cols"],
+        "max_row_width": stats["max_row_width"],
+        "max_column_frequency": stats["max_column_frequency"],
+        "max_column_occupancy_ratio": stats[
+            "max_column_occupancy_ratio"
+        ],
+        "unique_rows": stats["unique_rows"],
+        "unique_components": len(component_digests),
+        "component_reports": component_reports,
+    }
+
+
+def generate_random_expanded_rome_cases(args, zdd_engine_bin):
+    """Sample Rome GraphML files and generate sparse expanded matrices."""
+    source_dir = Path(args.expand_rome_dir).resolve()
+    if not source_dir.is_dir():
+        raise ValueError(f"GraphML directory not found: {source_dir}")
+    graphs = sorted(source_dir.glob("*.graphml"))
+    if len(graphs) < args.random_count:
+        raise ValueError(
+            f"requested {args.random_count} graphs, found {len(graphs)}"
+        )
+    rng = random.Random(args.seed)
+    rng.shuffle(graphs)
+
+    output_dir = Path(args.output).resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    temp_root = Path(args.temp_dir).resolve() / (
+        f"random_expand_{args.random_count}"
+    )
+    temp_root.mkdir(parents=True, exist_ok=True)
+
+    results = []
+    failures = []
+    for graph_path in graphs:
+        if len(results) >= args.random_count:
+            break
+        output_path = output_dir / f"{graph_path.stem}.txt"
+        print(
+            f"\n[random-expand] {len(results) + 1}/{args.random_count} "
+            f"{graph_path.name}"
+        )
+        try:
+            result = generate_component_preserving_matrix(
+                graph_path,
+                output_path,
+                zdd_engine_bin,
+                temp_root,
+                args.seed + len(results),
+                args.sparse_target_rows,
+                args.sparse_target_cols,
+                args.expand_min_components,
+                args.expand_max_components,
+                args.max_row_width,
+                args.max_column_ratio,
+            )
+            results.append(result)
+            print(
+                f"[random-expand] OK rows={result['rows']} "
+                f"cols={result['cols']} components={result['components']} "
+                f"max_col_ratio="
+                f"{result['max_column_occupancy_ratio']:.5f}"
+            )
+        except Exception as error:
+            failures.append(
+                {
+                    "graphml": str(graph_path),
+                    "error": f"{type(error).__name__}: {error}",
+                }
+            )
+            print(
+                f"[random-expand] FAILED {graph_path.name}: {error}",
+                file=sys.stderr,
+            )
+
+    report_path = output_dir / "random_expand_report.csv"
+    fieldnames = [
+        "graphml",
+        "matrix",
+        "components",
+        "rows",
+        "cols",
+        "max_row_width",
+        "max_column_frequency",
+        "max_column_occupancy_ratio",
+        "unique_rows",
+        "unique_components",
+    ]
+    with report_path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(
+            stream,
+            fieldnames=fieldnames,
+            extrasaction="ignore",
+        )
+        writer.writeheader()
+        writer.writerows(results)
+    case_list_path = output_dir / "random_expand_cases.txt"
+    case_list_path.write_text(
+        "\n".join(Path(item["matrix"]).stem for item in results) + "\n",
+        encoding="utf-8",
+    )
+
+    manifest = {
+        "mode": "random-expand",
+        "source_dir": str(source_dir),
+        "output_dir": str(output_dir),
+        "requested_count": args.random_count,
+        "generated_count": len(results),
+        "failed_count": len(failures),
+        "target_rows": args.sparse_target_rows,
+        "target_cols": args.sparse_target_cols,
+        "component_range": [
+            args.expand_min_components,
+            args.expand_max_components,
+        ],
+        "max_row_width": args.max_row_width,
+        "max_column_occupancy_ratio": args.max_column_ratio,
+        "case_list": str(case_list_path),
+        "results": results,
+        "failures": failures,
+    }
+    with (output_dir / "random_expand_manifest.json").open(
+        "w", encoding="utf-8"
+    ) as stream:
+        json.dump(manifest, stream, indent=2, ensure_ascii=False)
+
+    print(
+        f"[random-expand] generated {len(results)}/{args.random_count}; "
+        f"report={report_path}"
+    )
+    return 0 if len(results) == args.random_count else 2
+
+
 def clean_temp_dir(temp_dir):
     if not os.path.isdir(temp_dir):
         return
@@ -1402,16 +2341,30 @@ def main():
     global ZDD_SAFETY_LIMIT, MAX_MATRIX_ROWS
     global TARGET_BLOCK_NODES
 
+    class DefaultsRawHelpFormatter(
+        argparse.ArgumentDefaultsHelpFormatter,
+        argparse.RawDescriptionHelpFormatter,
+    ):
+        pass
+
     parser = argparse.ArgumentParser(
         description='将图结构 (.in) 转换为精确覆盖矩阵实例 (基于ZDD枚举)',
-        formatter_class=argparse.RawDescriptionHelpFormatter,
+        formatter_class=DefaultsRawHelpFormatter,
         epilog="""
-            使用示例:
-            # 单文件
-            python generate_exact_cover.py -i graph.in
+模式说明:
+  --all             转换目录内全部图；拓扑范围、排除目录和候选随机化不生效。
+                    矩阵尺寸上下限只用于尽力复制，不做硬性淘汰。
+  --select-rome-dir 先按拓扑范围和矩阵 profile 筛选，再保留指定数量的矩阵。
+  --expand-rome-dir 随机抽取 GraphML，由 ZDD 生成 8-20 个初始分量，再在每个
+                    分量内部构造稀疏 exact-cover 扩充行，直到达到行列规模。
 
-            # 批量处理整个文件夹 (./graphs/*.in)
-            python generate_exact_cover.py -d ./graphs
+使用示例:
+  python3 generate_exact_cover.py -i graph.in
+  python3 generate_exact_cover.py -d ./graphs
+  python3 generate_exact_cover.py --all ./graphs_graphml/rome_3
+  python3 generate_exact_cover.py --select-rome-dir ./graphs_graphml/rome_3
+  python3 generate_exact_cover.py --expand-rome-dir ./graphs_graphml/rome_3 \
+      --random-count 20 --output ./experiments/test/matrices
         """
     )
     group = parser.add_mutually_exclusive_group(required=True)
@@ -1424,10 +2377,47 @@ def main():
             '从包含 GraphML 的 Rome 目录中按拓扑标准选图，并为每张图搜索多个种子'
         ),
     )
+    group.add_argument(
+        '--all',
+        metavar='DIR',
+        help=(
+            '遍历目录中的所有 .graphml/.in 文件并全部转换，'
+            '不执行拓扑筛选或矩阵 profile 过滤'
+        ),
+    )
+    group.add_argument(
+        '--expand-rome-dir',
+        metavar='DIR',
+        help=(
+            '随机选择 GraphML，按 8-20 个 ZDD 初始分量生成稀疏矩阵，'
+            '并在每个分量内部扩展到目标行列规模'
+        ),
+    )
     parser.add_argument('-o', '--output', default="./output", help='输出目录')
-    parser.add_argument('--seed', type=int, default=None, help='随机种子，固定后便于复现')
-    parser.add_argument('--min-blocks', type=int, default=None)
-    parser.add_argument('--max-blocks', type=int, default=None)
+    parser.add_argument(
+        '--seed',
+        type=int,
+        default=None,
+        help=f'随机种子；未指定时使用 {DEFAULT_SEED}',
+    )
+    parser.add_argument(
+        '--min-blocks',
+        type=int,
+        default=None,
+        help=(
+            f'最少分块数；普通模式默认 {DEFAULT_MIN_BLOCKS}，'
+            f'自动选图模式默认 {DEFAULT_AUTO_MIN_BLOCKS}'
+        ),
+    )
+    parser.add_argument(
+        '--max-blocks',
+        type=int,
+        default=None,
+        help=(
+            f'最多分块数；普通模式默认 {DEFAULT_MAX_BLOCKS}，'
+            f'自动选图模式默认 {DEFAULT_AUTO_MAX_BLOCKS}'
+        ),
+    )
     parser.add_argument(
         '--target-block-size',
         type=int,
@@ -1438,12 +2428,21 @@ def main():
         '--min-extra-solutions',
         type=int,
         default=None,
-        help='每块至少构造多少个不同的精确覆盖解',
+        help=(
+            '每块构造的不同精确覆盖解数下限；'
+            f'普通模式默认 {DEFAULT_MIN_EXTRA_SOLUTIONS}，'
+            f'自动选图模式默认 {DEFAULT_AUTO_MIN_EXTRA_SOLUTIONS}'
+        ),
     )
     parser.add_argument(
         '--max-extra-solutions',
         type=int,
         default=None,
+        help=(
+            '每块构造的不同精确覆盖解数上限；'
+            f'普通模式默认 {DEFAULT_MAX_EXTRA_SOLUTIONS}，'
+            f'自动选图模式默认 {DEFAULT_AUTO_MAX_EXTRA_SOLUTIONS}'
+        ),
     )
     parser.add_argument(
         '--zdd-safety-limit',
@@ -1455,7 +2454,7 @@ def main():
         '--max-rows',
         type=int,
         default=MAX_MATRIX_ROWS,
-        help='最终矩阵总行数上限',
+        help='基础矩阵生成过程的行数提前停止上限',
     )
     parser.add_argument(
         '--zdd-engine',
@@ -1481,6 +2480,50 @@ def main():
         help='自动模式最终保留的矩阵数',
     )
     parser.add_argument(
+        '--random-count',
+        type=int,
+        default=20,
+        help='--expand-rome-dir 模式生成并保留的测例数',
+    )
+    parser.add_argument(
+        '--target-rows',
+        dest='sparse_target_rows',
+        type=int,
+        default=MIN_GENERATED_ROWS,
+        help='分量保持扩充模式的目标最少行数',
+    )
+    parser.add_argument(
+        '--target-cols',
+        dest='sparse_target_cols',
+        type=int,
+        default=MIN_GENERATED_COLS,
+        help='分量保持扩充模式的目标最少列数',
+    )
+    parser.add_argument(
+        '--expand-min-components',
+        type=int,
+        default=MIN_GENERATED_COMPONENTS,
+        help='分量保持扩充模式的初始分量数下限',
+    )
+    parser.add_argument(
+        '--expand-max-components',
+        type=int,
+        default=MAX_GENERATED_COMPONENTS,
+        help='分量保持扩充模式的初始分量数上限',
+    )
+    parser.add_argument(
+        '--max-row-width',
+        type=int,
+        default=MAX_GENERATED_ROW_WIDTH,
+        help='扩充行允许的最大列数，用于限制列覆盖频率',
+    )
+    parser.add_argument(
+        '--max-column-ratio',
+        type=float,
+        default=MAX_COLUMN_OCCUPANCY_RATIO,
+        help='单列最多可覆盖的总行数比例',
+    )
+    parser.add_argument(
         '--search-seeds',
         type=int,
         default=3,
@@ -1496,14 +2539,14 @@ def main():
         type=int,
         default=16,
         help=(
-            '为达到矩阵硬门槛，最多把候选矩阵复制为多少个互列独立分量'
+            '复制次数搜索上限；选图模式用于硬门槛，--all 模式用于尽力缩放'
         ),
     )
     parser.add_argument(
         '--min-replications',
         type=int,
         default=1,
-        help='即使基础矩阵达标，也至少复制为多少个互列独立分量',
+        help='复制次数搜索下限；显式设置后从该副本数开始尝试',
     )
     parser.add_argument(
         '--base-matrix-cols-min',
@@ -1523,39 +2566,151 @@ def main():
         default=[],
         help='排除该目录中同名矩阵对应的图，可重复指定',
     )
-    parser.add_argument('--min-edges', type=int, default=135)
-    parser.add_argument('--max-edges', type=int, default=140)
-    parser.add_argument('--min-nodes', type=int, default=95)
-    parser.add_argument('--max-nodes', type=int, default=100)
-    parser.add_argument('--min-fill-edges', type=int, default=140)
-    parser.add_argument('--min-elimination-width', type=int, default=9)
-    parser.add_argument('--min-degree-std', type=float, default=1.30)
-    parser.add_argument('--max-articulation-ratio', type=float, default=0.25)
-    parser.add_argument('--matrix-rows-min', type=int, default=37001)
-    parser.add_argument('--matrix-rows-max', type=int, default=60000)
-    parser.add_argument('--matrix-cols-min', type=int, default=161)
-    parser.add_argument('--matrix-cols-max', type=int, default=240)
-    parser.add_argument('--min-components', type=int, default=10)
-    parser.add_argument('--max-components', type=int, default=10)
-    parser.add_argument('--min-largest-area-share', type=float, default=0.14)
-    parser.add_argument('--max-largest-area-share', type=float, default=0.24)
-    parser.add_argument('--min-solution-log10', type=int, default=95)
-    parser.add_argument('--target-matrix-rows', type=int, default=40000)
-    parser.add_argument('--target-matrix-cols', type=int, default=175)
-    parser.add_argument('--target-area-share', type=float, default=0.18)
+    parser.add_argument(
+        '--min-edges',
+        type=int,
+        default=135,
+        help='自动选图时允许的最少边数；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--max-edges',
+        type=int,
+        default=140,
+        help='自动选图时允许的最多边数；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--min-nodes',
+        type=int,
+        default=95,
+        help='自动选图时允许的最少节点数；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--max-nodes',
+        type=int,
+        default=100,
+        help='自动选图时允许的最多节点数；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--min-fill-edges',
+        type=int,
+        default=140,
+        help='自动选图的 Min-fill 增边数下限；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--min-elimination-width',
+        type=int,
+        default=9,
+        help='自动选图的最小消元宽度；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--min-degree-std',
+        type=float,
+        default=1.30,
+        help='自动选图的最小度标准差；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--max-articulation-ratio',
+        type=float,
+        default=0.25,
+        help='自动选图允许的最大割点比例；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--matrix-rows-min',
+        type=int,
+        default=37001,
+        help='目标矩阵最少行数；--all 模式仅用于尽力复制',
+    )
+    parser.add_argument(
+        '--matrix-rows-max',
+        type=int,
+        default=60000,
+        help='目标矩阵最多行数；--all 模式仅用于尽力复制',
+    )
+    parser.add_argument(
+        '--matrix-cols-min',
+        type=int,
+        default=161,
+        help='目标矩阵最少列数；--all 模式仅用于尽力复制',
+    )
+    parser.add_argument(
+        '--matrix-cols-max',
+        type=int,
+        default=240,
+        help='目标矩阵最多列数；--all 模式仅用于尽力复制',
+    )
+    parser.add_argument(
+        '--min-components',
+        type=int,
+        default=10,
+        help='自动选图要求的复制后最终矩阵最少连通分量数；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--max-components',
+        type=int,
+        default=10,
+        help='自动选图要求的复制后最终矩阵最多连通分量数；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--min-largest-area-share',
+        type=float,
+        default=0.14,
+        help='最大连通分量面积占比下限；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--max-largest-area-share',
+        type=float,
+        default=0.24,
+        help='最大连通分量面积占比上限；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--min-solution-log10',
+        type=int,
+        default=95,
+        help='自动选图要求的最小解数 log10；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--target-matrix-rows',
+        type=int,
+        default=40000,
+        help='自动选图评分的目标行数；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--target-matrix-cols',
+        type=int,
+        default=175,
+        help='自动选图评分的目标列数；--all 模式忽略',
+    )
+    parser.add_argument(
+        '--target-area-share',
+        type=float,
+        default=0.18,
+        help='自动选图评分的目标最大分量面积占比；--all 模式忽略',
+    )
     args = parser.parse_args()
 
     auto_select = args.select_rome_dir is not None
     if args.seed is None:
-        args.seed = 20261114
+        args.seed = DEFAULT_SEED
     if args.min_blocks is None:
-        args.min_blocks = 10 if auto_select else MIN_BLOCKS
+        args.min_blocks = (
+            DEFAULT_AUTO_MIN_BLOCKS if auto_select else DEFAULT_MIN_BLOCKS
+        )
     if args.max_blocks is None:
-        args.max_blocks = 10 if auto_select else MAX_BLOCKS
+        args.max_blocks = (
+            DEFAULT_AUTO_MAX_BLOCKS if auto_select else DEFAULT_MAX_BLOCKS
+        )
     if args.min_extra_solutions is None:
-        args.min_extra_solutions = 3600 if auto_select else MIN_EXTRA_SOLUTIONS_PER_BLOCK
+        args.min_extra_solutions = (
+            DEFAULT_AUTO_MIN_EXTRA_SOLUTIONS
+            if auto_select
+            else DEFAULT_MIN_EXTRA_SOLUTIONS
+        )
     if args.max_extra_solutions is None:
-        args.max_extra_solutions = 4000 if auto_select else MAX_EXTRA_SOLUTIONS_PER_BLOCK
+        args.max_extra_solutions = (
+            DEFAULT_AUTO_MAX_EXTRA_SOLUTIONS
+            if auto_select
+            else DEFAULT_MAX_EXTRA_SOLUTIONS
+        )
 
     if args.min_blocks < 2 or args.max_blocks < args.min_blocks:
         parser.error('require 2 <= --min-blocks <= --max-blocks')
@@ -1572,6 +2727,29 @@ def main():
         parser.error('--zdd-safety-limit and --max-rows must be positive')
     if args.select_count < 1 or args.search_seeds < 1:
         parser.error('--select-count and --search-seeds must be positive')
+    if args.random_count < 1:
+        parser.error('--random-count must be positive')
+    if (
+        args.expand_min_components < MIN_GENERATED_COMPONENTS
+        or args.expand_max_components > MAX_GENERATED_COMPONENTS
+        or args.expand_max_components < args.expand_min_components
+    ):
+        parser.error(
+            'require 8 <= --expand-min-components <= '
+            '--expand-max-components <= 20'
+        )
+    if (
+        args.sparse_target_rows < MIN_GENERATED_ROWS
+        or args.sparse_target_cols < MIN_GENERATED_COLS
+    ):
+        parser.error(
+            f'expand mode requires at least {MIN_GENERATED_ROWS} target rows '
+            f'and {MIN_GENERATED_COLS} target columns'
+        )
+    if args.max_row_width < 2:
+        parser.error('--max-row-width must be at least 2')
+    if not 0.0 < args.max_column_ratio <= 0.2:
+        parser.error('--max-column-ratio must be in (0, 0.2]')
     if args.max_replications < 1:
         parser.error('--max-replications must be positive')
     if args.min_replications < 1 or args.min_replications > args.max_replications:
@@ -1610,9 +2788,23 @@ def main():
     output_dir = os.path.abspath(args.output)
     os.makedirs(output_dir, exist_ok=True)
 
+    if args.expand_rome_dir:
+        try:
+            return generate_random_expanded_rome_cases(
+                args, zdd_engine_bin
+            )
+        except ValueError as exc:
+            print(f"错误: {exc}", file=sys.stderr)
+            return 2
     if args.select_rome_dir:
         try:
             return select_and_generate_topology_cases(args, zdd_engine_bin)
+        except ValueError as exc:
+            print(f"错误: {exc}", file=sys.stderr)
+            return 2
+    if args.all:
+        try:
+            return convert_all_graphml_cases(args, zdd_engine_bin)
         except ValueError as exc:
             print(f"错误: {exc}", file=sys.stderr)
             return 2
