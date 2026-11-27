@@ -221,9 +221,9 @@ cd /home/lyh/projects/lyh/Alg_DXD/GMLToMat
 
 python3 generate_hybrid_matrix.py \
   --graph-dir graphs_graphml/rome_3 \
-  --output-dir experiments/hybrid_tune_count20_F \
-  --count 20 \
-  --seed 20261121 \
+  --output-dir ../Algorithm_DXD/data/benchmarks/rome3_350 \
+  --count 0 \
+  --seed 20261127 \
   --min-blocks 20 --max-blocks 25 \
   --hard-blocks 1 \
   --pivot \
@@ -381,8 +381,9 @@ python3 run_ec_solver_experiment.py \
   --algorithms dxd_threshold \
   --solver-time-limit 1500 \
   --dxd-threshold-threads 8 \
-  --threshold-ratio 0.70 \
+  --threshold-ratio 0.50 \
   --dxd-process-timeout 1530
+  --skip-model-size
 
 python3 run_ec_solver_experiment.py \
   --solver ../Algorithm_DXD/bin/main \
@@ -396,6 +397,71 @@ python3 run_ec_solver_experiment.py \
   --enable-cc-stats
 ```
 
+
+统计模式并发实验：
+```bash
+cd /home/lyh/projects/lyh/Alg_DXD/GMLToMat
+
+python3 run_ec_solver_experiment.py \
+  --solver ../Algorithm_DXD/bin/main \
+  --input-dir experiments/hybrid_tune_count20_F \
+  --result-dir results/ec_solver_experiments \
+  --algorithms dxz dxd dxd_threshold hybrid \
+  --dxz-threads 1 \
+  --dxd-threads 1 \
+  --dxd-threshold-threads 1 \
+  --hybrid-threads 1 \
+  --stats-mode \
+  --workers 4 \
+  --threshold-ratio 0.5 \
+  --dxz-process-timeout 1530 \
+  --dxd-process-timeout 1560 \
+  --hybrid-process-timeout 1560
+```
+
+8 线程正常模式 DXD:
+```bash
+cd /home/lyh/projects/lyh/Alg_DXD/GMLToMat
+
+python3 run_ec_solver_experiment.py \
+  --solver ../Algorithm_DXD/bin/main \
+  --input-dir experiments/hybrid_tune_count20_F \
+  --result-dir results/ec_solver_experiments/dxd_t8 \
+  --algorithms dxd \
+  --dxd-threads 8 \
+  --workers 1 \
+  --skip-model-size
+```
+
+8 线程正常模式 DXD-threshold:
+```bash
+cd /home/lyh/projects/lyh/Alg_DXD/GMLToMat
+
+python3 run_ec_solver_experiment.py \
+  --solver ../Algorithm_DXD/bin/main \
+  --input-dir experiments/hybrid_tune_count20_F \
+  --result-dir results/ec_solver_experiments/dxd_threshold_t8 \
+  --algorithms dxd_threshold \
+  --dxd-threshold-threads 8 \
+  --threshold-ratio 0.5 \
+  --workers 1 \
+  --skip-model-size
+```
+
+8 线程正常模式 Hybrid:
+```bash
+cd /home/lyh/projects/lyh/Alg_DXD/GMLToMat
+
+python3 run_ec_solver_experiment.py \
+  --solver ../Algorithm_DXD/bin/main \
+  --input-dir experiments/hybrid_tune_count20_F \
+  --result-dir results/ec_solver_experiments/hybrid_t8 \
+  --algorithms hybrid \
+  --hybrid-threads 8 \
+  --threshold-ratio 0.5 \
+  --workers 1 \
+  --skip-model-size
+```
 
 and inspect:
 

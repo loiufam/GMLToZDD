@@ -17,6 +17,7 @@ import statistics
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -37,7 +38,16 @@ MAX_BLOCKS_RE = re.compile(r"^Max Blocks:\s*(\d+)\s*$", re.MULTILINE)
 DNNF_SIZE_RE = re.compile(r"^DNNF Size:\s*(\d+)\s*$", re.MULTILINE)
 ZDD_SIZE_RE = re.compile(r"^ZDD Size:\s*(\d+)\s*$", re.MULTILINE)
 CC_STAT_RE = re.compile(
-    r"^CC Stats ([^:]+):\s*([0-9.eE+-]+)\s*$", re.MULTILINE
+    r"^CC Stats\s+([^:]+):\s*"
+    r"([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|nan|inf)\s*$",
+    re.MULTILINE | re.IGNORECASE,
+)
+CC_CACHE_STAT_RE = re.compile(
+    r"^CC Stats\s+Cache\s+"
+    r"(?P<metric>Hits|Queries|Hit\s+Rate):\s*"
+    r"(?P<value>[+-]?(?:\d+(?:\.\d*)?|\.\d+)"
+    r"(?:[eE][+-]?\d+)?|nan|inf)\s*$",
+    re.MULTILINE | re.IGNORECASE,
 )
 HYBRID_METRIC_RE = re.compile(
     r"^Hybrid ([^:]+):\s*([0-9.eE+-]+)(?:\s*s)?\s*$", re.MULTILINE
@@ -46,6 +56,15 @@ HYBRID_METRIC_RE = re.compile(
 ALGORITHM_ALIASES = {
     "dxd_threhold": "dxd_threshold",
 }
+
+ALGORITHM_ORDER = (
+    "dxz",
+    "dxd",
+    "dxd_threshold",
+    "ddxd",
+    "pure_dyndxd",
+    "hybrid",
+)
 
 DISPLAY_NAMES = {
     "dxz": "DXZ",
@@ -128,6 +147,9 @@ HYBRID_STATS_FIELDS = [
     "max_blocks",
     "model_size",
     "runtime_policy",
+    "cache_hits",
+    "cache_queries",
+    "cache_hit_rate",
     *HYBRID_SUM_FIELDS,
     "decision_log",
 ]
@@ -207,6 +229,26 @@ def parse_first_int(pattern: re.Pattern[str], output: str) -> int | None:
     return int(match.group(1)) if match else None
 
 
+def parse_cc_statistics(output: str) -> dict[str, str]:
+    statistics = {
+        name.strip(): value.strip()
+        for name, value in CC_STAT_RE.findall(output)
+    }
+    canonical_cache_names = {
+        "hits": "Cache Hits",
+        "queries": "Cache Queries",
+        "hit rate": "Cache Hit Rate",
+    }
+    for match in CC_CACHE_STAT_RE.finditer(output):
+        metric = re.sub(
+            r"\s+", " ", match.group("metric").strip().lower()
+        )
+        key = canonical_cache_names.get(metric)
+        if key is not None:
+            statistics[key] = match.group("value").strip()
+    return statistics
+
+
 def parse_output(
     algorithm: str,
     output: str,
@@ -260,10 +302,7 @@ def parse_output(
             values = dict(re.findall(r"(\w+)=([^\s]+)", line))
             if values:
                 search_stats.append(values)
-    cc_stats = {
-        name.strip(): value.strip()
-        for name, value in CC_STAT_RE.findall(output)
-    }
+    cc_stats = parse_cc_statistics(output)
     hybrid_stats = {
         name.strip(): value.strip()
         for name, value in HYBRID_METRIC_RE.findall(output)
@@ -433,6 +472,8 @@ def run_solver(
                 f"{threshold_ratio:g}",
             ]
         )
+    if debug and algorithm in ("dxd", "dxd_threshold"):
+        command.append("--debug")
     if algorithm == "hybrid" and debug:
         command.append("--debug")
     if algorithm == "hybrid":
@@ -454,6 +495,7 @@ def run_solver(
                 ["--hybrid-decision-log", str(hybrid_decision_log)]
             )
     if collect_cc_stats and algorithm in (
+        "dxz",
         "dxd",
         "dxd_threshold",
         "ddxd",
@@ -510,6 +552,9 @@ CSV_FIELDS = [
     "dxz_solutions",
     "dxz_max_blocks",
     "dxz_model_size",
+    "dxz_cache_hits",
+    "dxz_cache_queries",
+    "dxz_cache_hit_rate",
     "dxd_threads",
     "dxd_status",
     "dxd_solver_time_sec",
@@ -519,6 +564,9 @@ CSV_FIELDS = [
     "dxd_bfs_vertex_sum",
     "dxd_bfs_edge_sum",
     "dxd_bfs_cpu_sec",
+    "dxd_cache_hits",
+    "dxd_cache_queries",
+    "dxd_cache_hit_rate",
     "dxd_threshold_threads",
     "dxd_threshold_status",
     "dxd_threshold_solver_time_sec",
@@ -528,6 +576,9 @@ CSV_FIELDS = [
     "dxd_threshold_bfs_vertex_sum",
     "dxd_threshold_bfs_edge_sum",
     "dxd_threshold_bfs_cpu_sec",
+    "dxd_threshold_cache_hits",
+    "dxd_threshold_cache_queries",
+    "dxd_threshold_cache_hit_rate",
     "dyndxd_threads",
     "dyndxd_status",
     "dyndxd_solver_time_sec",
@@ -557,10 +608,35 @@ CSV_FIELDS = [
     "hybrid_pre_update_edges_E",
     "hybrid_ett_builds",
     "hybrid_bfs_queries",
+    "hybrid_cache_hits",
+    "hybrid_cache_queries",
+    "hybrid_cache_hit_rate",
     "pure_dyndxd_solutions_match",
     "hybrid_solutions_match",
     "all_solutions_match",
     "target",
+]
+
+ALGORITHM_CSV_FIELDS = [
+    "experiment_id",
+    "instance",
+    "algorithm",
+    "threads",
+    "status",
+    "solver_time_sec",
+    "wall_time_sec",
+    "solutions",
+    "rows",
+    "cols",
+    "graph_vertices",
+    "graph_edges",
+    "max_blocks",
+    "model_size",
+    "cache_hits",
+    "cache_queries",
+    "cache_hit_rate",
+    "hybrid_engine",
+    "log_path",
 ]
 
 THREAD_STATS_FIELDS = [
@@ -635,13 +711,123 @@ def compact(values: list[int]) -> str:
 
 
 def result_cc_stat(result: RunResult | None, key: str) -> str:
-    return result.cc_stats.get(key, "") if result is not None else ""
+    if result is None:
+        return ""
+    if key in result.cc_stats:
+        return result.cc_stats[key]
+    normalized = key.strip().lower()
+    for name, value in result.cc_stats.items():
+        if name.strip().lower() == normalized:
+            return value
+    return ""
 
 
 def result_hybrid_or_cc_stat(result: RunResult | None, key: str) -> str:
     if result is None:
         return ""
-    return result.hybrid_stats.get(key, result.cc_stats.get(key, ""))
+    if key in result.hybrid_stats:
+        return result.hybrid_stats[key]
+    normalized = key.strip().lower()
+    for name, value in result.hybrid_stats.items():
+        if name.strip().lower() == normalized:
+            return value
+    return result_cc_stat(result, key)
+
+
+def statistic_field_name(prefix: str, name: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+    return f"{prefix}_{slug}" if prefix else slug
+
+
+def make_algorithm_output_row(
+    result: RunResult,
+    experiment_id: str,
+    instance: str,
+    rows: int | None,
+    cols: int | None,
+    graph_vertices: int | None,
+    graph_edges: int | None,
+    threads: int,
+    hybrid_engine: str = "",
+) -> dict[str, object]:
+    row: dict[str, object] = {
+        "experiment_id": experiment_id,
+        "instance": instance,
+        "algorithm": result.algorithm,
+        "threads": threads,
+        "status": result.status,
+        "solver_time_sec": result.solver_time_sec,
+        "wall_time_sec": f"{result.wall_time_sec:.6f}",
+        "solutions": result.solutions,
+        "rows": rows if rows is not None else result.rows,
+        "cols": cols if cols is not None else result.cols,
+        "graph_vertices": graph_vertices,
+        "graph_edges": graph_edges,
+        "max_blocks": result.max_blocks,
+        "model_size": result.graph_size,
+        "cache_hits": result.cc_stats.get("Cache Hits", ""),
+        "cache_queries": result.cc_stats.get("Cache Queries", ""),
+        "cache_hit_rate": result.cc_stats.get("Cache Hit Rate", ""),
+        "hybrid_engine": hybrid_engine,
+        "log_path": result.log_path,
+    }
+    for name, value in result.cc_stats.items():
+        if name.lower().startswith("cache "):
+            continue
+        row[statistic_field_name("cc", name)] = value
+    for name, value in result.hybrid_stats.items():
+        row[statistic_field_name("hybrid", name)] = value
+    return {
+        name: value
+        for name, value in row.items()
+        if value not in (None, "")
+    }
+
+
+def write_sparse_csv(
+    path: Path,
+    rows: list[dict[str, object]],
+    preferred_fields: list[str] | tuple[str, ...] = (),
+) -> None:
+    if not rows:
+        return
+    present = {
+        key
+        for row in rows
+        for key, value in row.items()
+        if value not in (None, "")
+    }
+    fields = [
+        field for field in preferred_fields if field in present
+    ]
+    fields.extend(sorted(present.difference(fields)))
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(
+            stream,
+            fieldnames=fields,
+            extrasaction="ignore",
+            restval="",
+        )
+        writer.writeheader()
+        writer.writerows(
+            {
+                key: value
+                for key, value in row.items()
+                if value not in (None, "")
+            }
+            for row in rows
+        )
+
+
+def sparsify_csv(
+    path: Path,
+    preferred_fields: list[str] | tuple[str, ...] = (),
+) -> None:
+    if not path.is_file():
+        return
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    write_sparse_csv(path, rows, preferred_fields)
 
 
 def read_decision_rows(path: Path | None) -> list[dict[str, str]]:
@@ -731,10 +917,7 @@ def write_algorithm_summary(
                 ),
             }
         )
-    with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
-        writer.writeheader()
-        writer.writerows(summary_rows)
+    write_sparse_csv(path, summary_rows, fields)
 
 
 def append_csv_rows(
@@ -771,6 +954,825 @@ def write_hybrid_totals(path: Path, rows: list[dict[str, str]]) -> None:
         writer = csv.DictWriter(stream, fieldnames=list(totals))
         writer.writeheader()
         writer.writerow(totals)
+
+
+def find_latest_experiment_dir(result_dir: Path) -> Path:
+    if (result_dir / "results.csv").is_file():
+        return result_dir
+
+    candidates = [
+        path
+        for path in result_dir.iterdir()
+        if path.is_dir() and (path / "results.csv").is_file()
+    ]
+    if not candidates:
+        raise FileNotFoundError(
+            f"no experiment containing results.csv under {result_dir}"
+        )
+
+    def sort_key(path: Path) -> tuple[int, str, int]:
+        timestamp = re.fullmatch(r"\d{8}_\d{6}_\d{6}", path.name)
+        return (
+            int(timestamp is not None),
+            path.name if timestamp is not None else "",
+            path.stat().st_mtime_ns,
+        )
+
+    return max(candidates, key=sort_key)
+
+
+def read_csv_rows(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def algorithm_jobs(
+    args: argparse.Namespace,
+    instance: Path,
+    log_dir: Path,
+    decision_log_dir: Path,
+    algorithms: tuple[str, ...],
+) -> list[tuple[str, str, dict[str, object]]]:
+    dxz_log = log_dir / f"{instance.stem}.dxz.log"
+    dxd_log = log_dir / f"{instance.stem}.dxd.log"
+    dxd_threshold_log = log_dir / f"{instance.stem}.dxd_threshold.log"
+    ddxd_log = log_dir / f"{instance.stem}.dyndxd.log"
+    pure_dyndxd_log = log_dir / f"{instance.stem}.pure_dyndxd.log"
+    hybrid_log = log_dir / f"{instance.stem}.hybrid.log"
+    hybrid_decision_log = (
+        decision_log_dir / f"{instance.stem}.decisions.csv"
+    )
+
+    jobs: list[tuple[str, str, dict[str, object]]] = []
+    if "dxz" in algorithms:
+        jobs.append(
+            (
+                "dxz",
+                f"  DXZ ({args.dxz_threads} thread)",
+                {
+                    "algorithm": "dxz",
+                    "threads": args.dxz_threads,
+                    "process_timeout": args.dxz_process_timeout,
+                    "log_path": dxz_log,
+                },
+            )
+        )
+    if "dxd" in algorithms:
+        jobs.append(
+            (
+                "dxd",
+                f"  DXD ({args.dxd_threads} threads)",
+                {
+                    "algorithm": "dxd",
+                    "threads": args.dxd_threads,
+                    "process_timeout": args.dxd_process_timeout,
+                    "log_path": dxd_log,
+                },
+            )
+        )
+    if "dxd_threshold" in algorithms:
+        jobs.append(
+            (
+                "dxd_threshold",
+                "  DXD-threshold "
+                f"({args.dxd_threshold_threads} threads, "
+                f"ratio={args.threshold_ratio:g})",
+                {
+                    "algorithm": "dxd_threshold",
+                    "threads": args.dxd_threshold_threads,
+                    "process_timeout": args.dxd_process_timeout,
+                    "log_path": dxd_threshold_log,
+                    "threshold_ratio": args.threshold_ratio,
+                },
+            )
+        )
+    if "ddxd" in algorithms:
+        dyndxd_mode = "pure" if args.pure_dyndxd else "adaptive"
+        jobs.append(
+            (
+                "ddxd",
+                f"  DynDXD ({args.dyndxd_threads} threads, "
+                f"{dyndxd_mode})",
+                {
+                    "algorithm": "ddxd",
+                    "threads": args.dyndxd_threads,
+                    "process_timeout": args.dyndxd_process_timeout,
+                    "log_path": ddxd_log,
+                    "debug": args.debug,
+                    "pure_dyndxd": args.pure_dyndxd,
+                },
+            )
+        )
+    if "pure_dyndxd" in algorithms:
+        jobs.append(
+            (
+                "pure_dyndxd",
+                f"  DynDXD-pure ({args.dyndxd_threads} threads)",
+                {
+                    "algorithm": "pure_dyndxd",
+                    "threads": args.dyndxd_threads,
+                    "cc_ett_max_calls": 0,
+                    "cc_bfs_max_calls": 0,
+                    "process_timeout": args.dyndxd_process_timeout,
+                    "log_path": pure_dyndxd_log,
+                    "debug": args.debug,
+                },
+            )
+        )
+    if "hybrid" in algorithms:
+        jobs.append(
+            (
+                "hybrid",
+                f"  Hybrid-{args.hybrid_engine} "
+                f"({args.hybrid_threads} threads)",
+                {
+                    "algorithm": "hybrid",
+                    "threads": args.hybrid_threads,
+                    "process_timeout": args.hybrid_process_timeout,
+                    "log_path": hybrid_log,
+                    "debug": args.debug,
+                    "hybrid_ett_area_divisor":
+                        args.hybrid_ett_area_divisor,
+                    "threshold_ratio": args.threshold_ratio,
+                    "hybrid_runtime_policy": True,
+                    "hybrid_engine": args.hybrid_engine,
+                    "hybrid_decision_log": (
+                        hybrid_decision_log
+                        if args.stats_mode
+                        else None
+                    ),
+                },
+            )
+        )
+    return jobs
+
+
+def execute_algorithm_jobs(
+    args: argparse.Namespace,
+    solver: Path,
+    instance: Path,
+    jobs: list[tuple[str, str, dict[str, object]]],
+) -> dict[str, RunResult]:
+    def execute_job(options: dict[str, object]) -> RunResult:
+        merged: dict[str, object] = {
+            "cc_ett_max_calls": args.cc_ett_max_calls,
+            "cc_bfs_max_calls": args.cc_bfs_max_calls,
+            "solver_time_limit": args.solver_time_limit,
+            "report_dnnf_size": args.report_dnnf_size,
+            "collect_cc_stats": args.collect_cc_stats,
+        }
+        merged.update(options)
+        return run_solver(
+            solver=solver,
+            instance=instance,
+            **merged,
+        )
+
+    algorithm_results: dict[str, RunResult] = {}
+    worker_count = min(args.workers, len(jobs))
+    if worker_count <= 1:
+        for algorithm, _, options in jobs:
+            algorithm_results[algorithm] = execute_job(options)
+    else:
+        with ThreadPoolExecutor(max_workers=worker_count) as executor:
+            futures = {
+                executor.submit(execute_job, options): algorithm
+                for algorithm, _, options in jobs
+            }
+            for future in as_completed(futures):
+                algorithm_results[futures[future]] = future.result()
+    return algorithm_results
+
+
+def clear_algorithm_result_fields(
+    row: dict[str, object],
+    algorithm: str,
+) -> None:
+    prefix = f"{algorithm}_"
+    for key in list(row):
+        if not key.startswith(prefix):
+            continue
+        if algorithm == "dxd" and key.startswith("dxd_threshold_"):
+            continue
+        row[key] = ""
+
+
+def apply_algorithm_result(
+    row: dict[str, object],
+    algorithm: str,
+    result: RunResult,
+    args: argparse.Namespace,
+) -> None:
+    clear_algorithm_result_fields(row, algorithm)
+    row[f"{algorithm}_status"] = result.status
+    row[f"{algorithm}_solver_time_sec"] = (
+        result.solver_time_sec
+        if result.solver_time_sec is not None
+        else ""
+    )
+    row[f"{algorithm}_solutions"] = result.solutions
+    row[f"{algorithm}_max_blocks"] = (
+        result.max_blocks if result.max_blocks is not None else ""
+    )
+    row[f"{algorithm}_model_size"] = (
+        result.graph_size if result.graph_size is not None else ""
+    )
+
+    thread_counts = {
+        "dxz": args.dxz_threads,
+        "dxd": args.dxd_threads,
+        "dxd_threshold": args.dxd_threshold_threads,
+        "ddxd": args.dyndxd_threads,
+        "pure_dyndxd": args.dyndxd_threads,
+        "hybrid": args.hybrid_threads,
+    }
+    row[f"{algorithm}_threads"] = thread_counts[algorithm]
+
+    if algorithm in ("dxz", "dxd", "dxd_threshold", "hybrid"):
+        row[f"{algorithm}_cache_hits"] = result_cc_stat(
+            result, "Cache Hits"
+        )
+        row[f"{algorithm}_cache_queries"] = result_cc_stat(
+            result, "Cache Queries"
+        )
+        row[f"{algorithm}_cache_hit_rate"] = result_cc_stat(
+            result, "Cache Hit Rate"
+        )
+    if algorithm in ("dxd", "dxd_threshold"):
+        row[f"{algorithm}_bfs_vertex_sum"] = result_cc_stat(
+            result, "DXD Vertex Sum"
+        )
+        row[f"{algorithm}_bfs_edge_sum"] = result_cc_stat(
+            result, "DXD Edge Sum"
+        )
+        row[f"{algorithm}_bfs_cpu_sec"] = result_cc_stat(
+            result, "DXD BFS CPU"
+        )
+    if algorithm == "hybrid":
+        row["hybrid_engine"] = args.hybrid_engine
+        row["hybrid_runtime_policy"] = result_hybrid_or_cc_stat(
+            result, "Runtime Policy"
+        )
+        row["hybrid_cc_stats_enabled"] = int(args.collect_cc_stats)
+        row["hybrid_decrement_calls_N"] = result_hybrid_or_cc_stat(
+            result, "Dyn Decrement Calls"
+        )
+        row["hybrid_deleted_edges_Ed"] = result_hybrid_or_cc_stat(
+            result, "Ed Sum"
+        )
+        row["hybrid_deleted_vertices_Vd"] = result_hybrid_or_cc_stat(
+            result, "Vd Sum"
+        )
+        row["hybrid_replacement_scan_steps_Er"] = (
+            result_hybrid_or_cc_stat(result, "Er Sum")
+        )
+        row["hybrid_pre_update_vertices_V"] = result_hybrid_or_cc_stat(
+            result, "V Before Sum"
+        )
+        row["hybrid_pre_update_edges_E"] = result_hybrid_or_cc_stat(
+            result, "E Before Sum"
+        )
+        row["hybrid_ett_builds"] = (
+            result_hybrid_or_cc_stat(result, "ETT Build Calls")
+            or result_hybrid_or_cc_stat(result, "ETT Builds")
+        )
+        row["hybrid_bfs_queries"] = (
+            result_hybrid_or_cc_stat(result, "BFS Calls")
+            or result_hybrid_or_cc_stat(result, "BFS Queries")
+        )
+
+
+def recompute_solution_matches(row: dict[str, object]) -> None:
+    solutions = {
+        algorithm: str(row.get(f"{algorithm}_solutions", "") or "")
+        for algorithm in ALGORITHM_ORDER
+        if row.get(f"{algorithm}_solutions")
+    }
+    reference = next(iter(solutions.values()), "")
+    for algorithm in ("pure_dyndxd", "hybrid"):
+        value = solutions.get(algorithm)
+        row[f"{algorithm}_solutions_match"] = (
+            str(value == reference)
+            if reference and value
+            else ""
+        )
+    row["all_solutions_match"] = (
+        str(len(set(solutions.values())) <= 1)
+        if solutions
+        else ""
+    )
+
+    dxz_status = str(row.get("dxz_status", "") or "")
+    dyndxd_status = str(row.get("dyndxd_status", "") or "")
+    if dxz_status and dyndxd_status:
+        row["target"] = (
+            dxz_status == "timeout" and dyndxd_status == "success"
+        )
+
+
+def merge_rows_by_instance(
+    existing: list[dict[str, str]],
+    replacements: dict[str, dict[str, object]],
+) -> list[dict[str, object]]:
+    merged: list[dict[str, object]] = []
+    emitted: set[str] = set()
+    for row in existing:
+        instance = row.get("instance", "")
+        if instance in replacements:
+            if instance not in emitted:
+                merged.append(dict(replacements[instance]))
+                emitted.add(instance)
+            continue
+        merged.append(dict(row))
+    for instance, row in replacements.items():
+        if instance not in emitted:
+            merged.append(dict(row))
+    return merged
+
+
+def make_hybrid_stats_row(
+    result: RunResult,
+    experiment_id: str,
+    instance: str,
+    threads: int,
+    decision_log: Path,
+) -> dict[str, object]:
+    return {
+        "experiment_id": experiment_id,
+        "instance": instance,
+        "threads": threads,
+        "status": result.status,
+        "solver_time_sec": result.solver_time_sec,
+        "wall_time_sec": f"{result.wall_time_sec:.6f}",
+        "solutions": result.solutions,
+        "max_blocks": result.max_blocks,
+        "model_size": result.graph_size,
+        "runtime_policy": result_hybrid_or_cc_stat(
+            result, "Runtime Policy"
+        ),
+        "cache_hits": result_cc_stat(result, "Cache Hits"),
+        "cache_queries": result_cc_stat(result, "Cache Queries"),
+        "cache_hit_rate": result_cc_stat(result, "Cache Hit Rate"),
+        "component_query_calls": result_hybrid_or_cc_stat(
+            result, "Component Query Calls"
+        ),
+        "component_query_time_s": result_hybrid_or_cc_stat(
+            result, "Component Query Time"
+        ),
+        "component_query_cpu_s": result_hybrid_or_cc_stat(
+            result, "Component Query CPU"
+        ),
+        "bfs_calls": result_hybrid_or_cc_stat(result, "BFS Calls"),
+        "bfs_time_s": result_hybrid_or_cc_stat(result, "BFS Time"),
+        "bfs_cpu_s": result_hybrid_or_cc_stat(result, "BFS CPU"),
+        "dyn_decrement_calls": result_hybrid_or_cc_stat(
+            result, "Dyn Decrement Calls"
+        ),
+        "dyn_increment_calls": result_hybrid_or_cc_stat(
+            result, "Dyn Increment Calls"
+        ),
+        "dyn_query_calls": (
+            result_hybrid_or_cc_stat(result, "Dyn Query Calls")
+            or result_hybrid_or_cc_stat(result, "ETT Calls")
+        ),
+        "dyn_time_s": result_hybrid_or_cc_stat(result, "Dyn Time"),
+        "dyn_cpu_s": result_hybrid_or_cc_stat(result, "Dyn CPU"),
+        "bfs_dyn_cpu_s": result_hybrid_or_cc_stat(
+            result, "BFS+Dyn CPU"
+        ),
+        "ett_build_calls": result_hybrid_or_cc_stat(
+            result, "ETT Build Calls"
+        ),
+        "ett_build_time_s": result_hybrid_or_cc_stat(
+            result, "ETT Build Time"
+        ),
+        "V_before_sum": result_hybrid_or_cc_stat(
+            result, "V Before Sum"
+        ),
+        "E_before_sum": result_hybrid_or_cc_stat(
+            result, "E Before Sum"
+        ),
+        "ET_before_sum": result_hybrid_or_cc_stat(
+            result, "ET Before Sum"
+        ),
+        "EN_before_sum": result_hybrid_or_cc_stat(
+            result, "EN Before Sum"
+        ),
+        "Vd_sum": result_hybrid_or_cc_stat(result, "Vd Sum"),
+        "Ed_sum": result_hybrid_or_cc_stat(result, "Ed Sum"),
+        "ETd_sum": result_hybrid_or_cc_stat(result, "ETd Sum"),
+        "ENd_sum": result_hybrid_or_cc_stat(result, "ENd Sum"),
+        "Er_sum": result_hybrid_or_cc_stat(result, "Er Sum"),
+        "tree_edge_cuts": result_hybrid_or_cc_stat(
+            result, "Tree Edge Cuts"
+        ),
+        "tree_edge_links": result_hybrid_or_cc_stat(
+            result, "Tree Edge Links"
+        ),
+        "decision_log": str(decision_log),
+    }
+
+
+def algorithms_in_result_rows(
+    rows: list[dict[str, object]],
+) -> tuple[str, ...]:
+    found = {
+        algorithm
+        for row in rows
+        for algorithm in ALGORITHM_ORDER
+        if row.get(f"{algorithm}_status") not in (None, "")
+    }
+    return tuple(
+        algorithm for algorithm in ALGORITHM_ORDER if algorithm in found
+    )
+
+
+def resume_timeout_experiment(
+    args: argparse.Namespace,
+    solver: Path,
+    graph_dir: Path | None,
+    instances: list[Path],
+) -> int:
+    try:
+        run_dir = find_latest_experiment_dir(args.result_dir.resolve())
+    except FileNotFoundError as exc:
+        print(f"[error] {exc}", file=sys.stderr)
+        return 2
+
+    experiment_id = run_dir.name
+    log_dir = run_dir / "logs"
+    csv_path = run_dir / "results.csv"
+    summary_path = run_dir / "summary.csv"
+    hybrid_stats_path = run_dir / "hybrid_stats.csv"
+    hybrid_totals_path = run_dir / "hybrid_stats_summary.csv"
+    hybrid_decisions_path = run_dir / "hybrid_decisions.csv"
+    thread_stats_path = run_dir / "thread_stats.csv"
+    search_stats_path = run_dir / "search_stats.csv"
+    decision_log_dir = (
+        args.hybrid_decision_log_dir.resolve()
+        if args.hybrid_decision_log_dir is not None
+        else run_dir / "hybrid_decisions"
+    )
+
+    result_rows = read_csv_rows(csv_path)
+    if not result_rows:
+        print(f"[error] no result rows found in {csv_path}", file=sys.stderr)
+        return 2
+    instances_by_name = {path.name: path for path in instances}
+    pending: list[
+        tuple[dict[str, str], Path, tuple[str, ...]]
+    ] = []
+    for row in result_rows:
+        timeout_algorithms = tuple(
+            algorithm
+            for algorithm in args.algorithms
+            if row.get(f"{algorithm}_status") == "timeout"
+        )
+        if not timeout_algorithms:
+            continue
+        instance = instances_by_name.get(row.get("instance", ""))
+        if instance is None:
+            print(
+                f"[warning] instance not found: {row.get('instance', '')}",
+                file=sys.stderr,
+            )
+            continue
+        pending.append((row, instance, timeout_algorithms))
+
+    if args.limit > 0:
+        pending = pending[: args.limit]
+    if not pending:
+        print(
+            f"No selected timeout cases to resume in {run_dir}",
+            flush=True,
+        )
+        return 0
+
+    print(f"Resume experiment: {run_dir}")
+    print(f"Experiment:       {experiment_id}")
+    print(f"Solver:           {solver}")
+    print(f"Instances:        {len(pending)}")
+    print(
+        "Algorithms:       "
+        + " ".join(args.algorithms)
+    )
+    print(f"Workers:          {args.workers}")
+    print("CC stats:         enabled")
+    print(f"CSV:              {csv_path}")
+    decision_log_dir.mkdir(parents=True, exist_ok=True)
+
+    replacement_rows: dict[str, dict[str, object]] = {}
+    rerun_algorithm_rows: dict[
+        str, dict[str, dict[str, object]]
+    ] = {algorithm: {} for algorithm in args.algorithms}
+    rerun_hybrid_stats: dict[str, dict[str, object]] = {}
+    rerun_hybrid_decisions: dict[str, list[dict[str, str]]] = {}
+    rerun_search_rows: dict[tuple[str, str], list[dict[str, str]]] = {}
+    rerun_search_keys: set[tuple[str, str]] = set()
+    rerun_thread_rows: dict[str, list[dict[str, str]]] = {}
+
+    for index, (existing_row, instance, timeout_algorithms) in enumerate(
+        pending, start=1
+    ):
+        print(
+            f"[{index}/{len(pending)}] {instance.name}: "
+            f"{', '.join(timeout_algorithms)}",
+            flush=True,
+        )
+        try:
+            (
+                matrix_rows,
+                matrix_cols,
+                _component_rows,
+                _component_cols,
+                _areas,
+            ) = read_matrix_components(instance)
+        except (OSError, ValueError) as exc:
+            print(
+                f"  component scan failed: {exc}",
+                file=sys.stderr,
+                flush=True,
+            )
+            matrix_rows = matrix_cols = None
+
+        graph_vertices = graph_edges = None
+        if graph_dir is not None:
+            graph_path = graph_dir / f"{instance.stem}.in"
+            if graph_path.is_file():
+                try:
+                    graph_vertices, graph_edges = read_graph_size(graph_path)
+                except (OSError, ValueError) as exc:
+                    print(
+                        f"  graph scan failed: {exc}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+
+        jobs = algorithm_jobs(
+            args,
+            instance,
+            log_dir,
+            decision_log_dir,
+            timeout_algorithms,
+        )
+        for _, message, _ in jobs:
+            print(message, flush=True)
+        algorithm_results = execute_algorithm_jobs(
+            args, solver, instance, jobs
+        )
+
+        updated_row = dict(existing_row)
+        if matrix_rows is not None:
+            updated_row["rows"] = matrix_rows
+        if matrix_cols is not None:
+            updated_row["cols"] = matrix_cols
+        if graph_vertices is not None:
+            updated_row["graph_vertices"] = graph_vertices
+        if graph_edges is not None:
+            updated_row["graph_edges"] = graph_edges
+
+        search_labels = {
+            "dxz": "DXZ",
+            "dxd": "DXD",
+            "ddxd": "DynDXD",
+            "pure_dyndxd": "DynDXD-pure",
+            "hybrid": "Hybrid",
+        }
+        for algorithm in timeout_algorithms:
+            result = algorithm_results[algorithm]
+            apply_algorithm_result(updated_row, algorithm, result, args)
+            rerun_algorithm_rows[algorithm][instance.name] = (
+                make_algorithm_output_row(
+                    result=result,
+                    experiment_id=experiment_id,
+                    instance=instance.name,
+                    rows=matrix_rows,
+                    cols=matrix_cols,
+                    graph_vertices=graph_vertices,
+                    graph_edges=graph_edges,
+                    threads={
+                        "dxz": args.dxz_threads,
+                        "dxd": args.dxd_threads,
+                        "dxd_threshold": args.dxd_threshold_threads,
+                        "ddxd": args.dyndxd_threads,
+                        "pure_dyndxd": args.dyndxd_threads,
+                        "hybrid": args.hybrid_threads,
+                    }[algorithm],
+                    hybrid_engine=(
+                        args.hybrid_engine
+                        if algorithm == "hybrid"
+                        else ""
+                    ),
+                )
+            )
+
+            cache_rate = result_cc_stat(result, "Cache Hit Rate")
+            solver_time = (
+                f"{result.solver_time_sec}s"
+                if result.solver_time_sec is not None
+                else "n/a"
+            )
+            print(
+                f"  {DISPLAY_NAMES[algorithm]}="
+                f"{result.status}/{solver_time}, "
+                f"cache_hit_rate={cache_rate or 'n/a'}",
+                flush=True,
+            )
+
+            if algorithm in search_labels:
+                search_key = (
+                    instance.name,
+                    search_labels[algorithm],
+                )
+                rerun_search_keys.add(search_key)
+                if result.search_stats:
+                    rerun_search_rows[(instance.name, algorithm)] = [
+                        {
+                            "experiment_id": experiment_id,
+                            "instance": instance.name,
+                            "algorithm": search_labels[algorithm],
+                            **stats,
+                        }
+                        for stats in result.search_stats
+                    ]
+            if result.thread_stats:
+                rerun_thread_rows[instance.name] = [
+                    {
+                        "experiment_id": experiment_id,
+                        "instance": instance.name,
+                        **stats,
+                    }
+                    for stats in result.thread_stats
+                ]
+
+            if algorithm == "hybrid":
+                hybrid_decision_log = (
+                    decision_log_dir / f"{instance.stem}.decisions.csv"
+                )
+                rerun_hybrid_stats[instance.name] = make_hybrid_stats_row(
+                    result=result,
+                    experiment_id=experiment_id,
+                    instance=instance.name,
+                    threads=args.hybrid_threads,
+                    decision_log=hybrid_decision_log,
+                )
+                if args.stats_mode:
+                    rerun_hybrid_decisions[instance.name] = [
+                        {
+                            "experiment_id": experiment_id,
+                            "instance": instance.name,
+                            **decision,
+                        }
+                        for decision in read_decision_rows(
+                            hybrid_decision_log
+                        )
+                    ]
+
+        recompute_solution_matches(updated_row)
+        replacement_rows[instance.name] = updated_row
+
+    merged_results = merge_rows_by_instance(
+        result_rows, replacement_rows
+    )
+    write_sparse_csv(csv_path, merged_results, CSV_FIELDS)
+
+    for algorithm, replacements in rerun_algorithm_rows.items():
+        if not replacements:
+            continue
+        algorithm_path = run_dir / f"{algorithm}.csv"
+        existing = read_csv_rows(algorithm_path)
+        merged = merge_rows_by_instance(existing, replacements)
+        write_sparse_csv(algorithm_path, merged, ALGORITHM_CSV_FIELDS)
+
+    if rerun_hybrid_stats:
+        merged_hybrid_stats = merge_rows_by_instance(
+            read_csv_rows(hybrid_stats_path),
+            rerun_hybrid_stats,
+        )
+        write_sparse_csv(
+            hybrid_stats_path,
+            merged_hybrid_stats,
+            HYBRID_STATS_FIELDS,
+        )
+        write_hybrid_totals(
+            hybrid_totals_path,
+            [
+                {
+                    key: str(value)
+                    for key, value in row.items()
+                }
+                for row in merged_hybrid_stats
+            ],
+        )
+
+    if rerun_hybrid_decisions:
+        existing_decisions = [
+            row
+            for row in read_csv_rows(hybrid_decisions_path)
+            if row.get("instance") not in rerun_hybrid_decisions
+        ]
+        updated_decisions = existing_decisions + [
+            row
+            for rows in rerun_hybrid_decisions.values()
+            for row in rows
+        ]
+        if updated_decisions:
+            write_sparse_csv(
+                hybrid_decisions_path,
+                updated_decisions,
+                DECISION_FIELDS,
+            )
+        else:
+            with hybrid_decisions_path.open(
+                "w", newline="", encoding="utf-8"
+            ) as stream:
+                csv.DictWriter(
+                    stream, fieldnames=DECISION_FIELDS
+                ).writeheader()
+
+    if rerun_search_keys:
+        existing_search = [
+            row
+            for row in read_csv_rows(search_stats_path)
+            if (row.get("instance"), row.get("algorithm"))
+            not in rerun_search_keys
+        ]
+        updated_search = existing_search + [
+            row
+            for rows in rerun_search_rows.values()
+            for row in rows
+        ]
+        if updated_search:
+            write_sparse_csv(
+                search_stats_path,
+                updated_search,
+                ["algorithm", *SEARCH_STATS_FIELDS],
+            )
+        else:
+            with search_stats_path.open(
+                "w", newline="", encoding="utf-8"
+            ) as stream:
+                csv.DictWriter(
+                    stream,
+                    fieldnames=["algorithm", *SEARCH_STATS_FIELDS],
+                ).writeheader()
+
+    if rerun_thread_rows:
+        existing_threads = [
+            row
+            for row in read_csv_rows(thread_stats_path)
+            if row.get("instance") not in rerun_thread_rows
+        ]
+        updated_threads = existing_threads + [
+            row
+            for rows in rerun_thread_rows.values()
+            for row in rows
+        ]
+        write_sparse_csv(
+            thread_stats_path,
+            updated_threads,
+            THREAD_STATS_FIELDS,
+        )
+
+    summary_algorithms = algorithms_in_result_rows(merged_results)
+    existing_summary = {
+        row.get("algorithm", ""): row
+        for row in read_csv_rows(summary_path)
+    }
+    default_threads = {
+        "dxz": args.dxz_threads,
+        "dxd": args.dxd_threads,
+        "dxd_threshold": args.dxd_threshold_threads,
+        "ddxd": args.dyndxd_threads,
+        "pure_dyndxd": args.dyndxd_threads,
+        "hybrid": args.hybrid_threads,
+    }
+    thread_counts = {}
+    for algorithm in summary_algorithms:
+        existing_value = existing_summary.get(algorithm, {}).get(
+            "threads", ""
+        )
+        thread_counts[algorithm] = (
+            int(float(existing_value))
+            if existing_value not in (None, "")
+            else default_threads[algorithm]
+        )
+    write_algorithm_summary(
+        summary_path,
+        merged_results,
+        summary_algorithms,
+        thread_counts,
+    )
+
+    print(f"Updated. CSV: {csv_path}")
+    print(f"Algorithm summary: {summary_path}")
+    if hybrid_stats_path.exists():
+        print(f"Hybrid statistics: {hybrid_stats_path}")
+        print(f"Hybrid totals:     {hybrid_totals_path}")
+        print(f"Hybrid decisions:  {hybrid_decisions_path}")
+    return 0
 
 
 def parse_args() -> argparse.Namespace:
@@ -881,8 +1883,8 @@ def parse_args() -> argparse.Namespace:
         "--enable-cc-stats",
         action="store_true",
         help=(
-            "Collect decrement-update metrics for Hybrid and BFS metrics "
-            "for DXD. Disabled by default."
+            "Collect CC metrics and cache hits/queries/hit-rate for all "
+            "supported selected algorithms. Disabled by default."
         ),
     )
     parser.add_argument(
@@ -906,8 +1908,17 @@ def parse_args() -> argparse.Namespace:
         dest="stats_mode",
         action="store_true",
         help=(
-            "Run the detailed Hybrid experiment only, enabling "
-            "CC/decrement statistics and the Hybrid decision log."
+            "Enable CC/cache statistics for every selected algorithm and "
+            "write a decision log when Hybrid is selected."
+        ),
+    )
+    parser.add_argument(
+        "--resume-timeout",
+        action="store_true",
+        help=(
+            "Re-run only timed-out algorithm/instance pairs in the latest "
+            "experiment under --result-dir and update that experiment in "
+            "place. CC cache statistics are enabled automatically."
         ),
     )
     parser.add_argument(
@@ -917,6 +1928,16 @@ def parse_args() -> argparse.Namespace:
         help=(
             "Directory for per-instance Hybrid decision CSVs. Defaults to "
             "<run-dir>/hybrid_decisions in stats mode."
+        ),
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help=(
+            "Number of selected algorithms to run concurrently for each "
+            "instance (default: 1). Use 4 for the four-algorithm statistics "
+            "sweep."
         ),
     )
     parser.add_argument("--solver-time-limit", type=int, default=1500)
@@ -994,8 +2015,9 @@ def parse_args() -> argparse.Namespace:
             for algorithm in args.algorithms
         )
     )
+    if args.resume_timeout:
+        args.enable_cc_stats = True
     if args.stats_mode:
-        args.algorithms = ("hybrid",)
         args.enable_cc_stats = True
         args.report_dnnf_size = True
     args.collect_cc_stats = args.enable_cc_stats
@@ -1040,6 +2062,7 @@ def parse_args() -> argparse.Namespace:
     if not 0.0 <= args.threshold_ratio <= 1.0:
         parser.error("--threshold-ratio must be in [0,1]")
     for option, value in (
+        ("--workers", args.workers),
         ("--dxz-threads", args.dxz_threads),
         ("--dxd-threads", args.dxd_threads),
         ("--dxd-threshold-threads", args.dxd_threshold_threads),
@@ -1074,7 +2097,7 @@ def main() -> int:
         return 2
 
     instances = sorted(input_dir.glob(args.pattern))
-    if args.limit > 0:
+    if args.limit > 0 and not args.resume_timeout:
         instances = instances[: args.limit]
     if not instances:
         print(f"[error] no instances matched {input_dir / args.pattern}", file=sys.stderr)
@@ -1101,7 +2124,15 @@ def main() -> int:
                 flush=True,
             )
 
-    experiment_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+    if args.resume_timeout:
+        return resume_timeout_experiment(
+            args,
+            solver,
+            graph_dir,
+            instances,
+        )
+
+    experiment_id = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     run_dir = args.result_dir.resolve() / experiment_id
     log_dir = run_dir / "logs"
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -1117,6 +2148,10 @@ def main() -> int:
         if args.hybrid_decision_log_dir is not None
         else run_dir / "hybrid_decisions"
     )
+    algorithm_csv_paths = {
+        algorithm: run_dir / f"{algorithm}.csv"
+        for algorithm in args.algorithms
+    }
     if args.stats_mode:
         decision_log_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1125,7 +2160,8 @@ def main() -> int:
     print(f"Instances:  {len(instances)} from {input_dir}")
     print(f"Graphs:     {graph_dir if graph_dir is not None else 'not found'}")
     print(f"Algorithms: {' '.join(args.algorithms)}")
-    print(f"Mode:       {'Hybrid statistics' if args.stats_mode else 'normal'}")
+    print(f"Workers:    {args.workers}")
+    print(f"Mode:       {'statistics' if args.stats_mode else 'normal'}")
     print(f"CC stats:   {'enabled' if args.collect_cc_stats else 'disabled'}")
     print(
         f"Model size: {'enabled' if args.report_dnnf_size else 'disabled'}"
@@ -1134,6 +2170,11 @@ def main() -> int:
 
     target_results: list[bool] = []
     result_rows: list[dict[str, object]] = []
+    algorithm_result_rows: dict[
+        str, list[dict[str, object]]
+    ] = {
+        algorithm: [] for algorithm in args.algorithms
+    }
     with csv_path.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=CSV_FIELDS)
         writer.writeheader()
@@ -1177,130 +2218,196 @@ def main() -> int:
                 decision_log_dir / f"{instance.stem}.decisions.csv"
             )
 
-            dxz = dxd = dxd_threshold = dyndxd = None
-            pure_dyndxd = hybrid = None
+            jobs: list[
+                tuple[str, str, dict[str, object]]
+            ] = []
             if "dxz" in selected_algorithms:
-                print(f"  DXZ ({args.dxz_threads} thread)", flush=True)
-                dxz = run_solver(
-                    solver=solver,
-                    instance=instance,
-                    algorithm="dxz",
-                    threads=args.dxz_threads,
-                    cc_ett_max_calls=args.cc_ett_max_calls,
-                    cc_bfs_max_calls=args.cc_bfs_max_calls,
-                    solver_time_limit=args.solver_time_limit,
-                    process_timeout=args.dxz_process_timeout,
-                    log_path=dxz_log,
-                    report_dnnf_size=args.report_dnnf_size,
-                    collect_cc_stats=args.collect_cc_stats,
+                jobs.append(
+                    (
+                        "dxz",
+                        f"  DXZ ({args.dxz_threads} thread)",
+                        {
+                            "algorithm": "dxz",
+                            "threads": args.dxz_threads,
+                            "process_timeout": args.dxz_process_timeout,
+                            "log_path": dxz_log,
+                        },
+                    )
                 )
 
             if "dxd" in selected_algorithms:
-                print(f"  DXD ({args.dxd_threads} threads)", flush=True)
-                dxd = run_solver(
-                    solver=solver,
-                    instance=instance,
-                    algorithm="dxd",
-                    threads=args.dxd_threads,
-                    cc_ett_max_calls=args.cc_ett_max_calls,
-                    cc_bfs_max_calls=args.cc_bfs_max_calls,
-                    solver_time_limit=args.solver_time_limit,
-                    process_timeout=args.dxd_process_timeout,
-                    log_path=dxd_log,
-                    report_dnnf_size=args.report_dnnf_size,
-                    collect_cc_stats=args.collect_cc_stats,
+                jobs.append(
+                    (
+                        "dxd",
+                        f"  DXD ({args.dxd_threads} threads)",
+                        {
+                            "algorithm": "dxd",
+                            "threads": args.dxd_threads,
+                            "process_timeout": args.dxd_process_timeout,
+                            "log_path": dxd_log,
+                        },
+                    )
                 )
 
             if "dxd_threshold" in selected_algorithms:
-                print(
-                    "  DXD-threshold "
-                    f"({args.dxd_threshold_threads} threads, "
-                    f"ratio={args.threshold_ratio:g})",
-                    flush=True,
-                )
-                dxd_threshold = run_solver(
-                    solver=solver,
-                    instance=instance,
-                    algorithm="dxd_threshold",
-                    threads=args.dxd_threshold_threads,
-                    cc_ett_max_calls=args.cc_ett_max_calls,
-                    cc_bfs_max_calls=args.cc_bfs_max_calls,
-                    solver_time_limit=args.solver_time_limit,
-                    process_timeout=args.dxd_process_timeout,
-                    log_path=dxd_threshold_log,
-                    report_dnnf_size=args.report_dnnf_size,
-                    collect_cc_stats=args.collect_cc_stats,
-                    threshold_ratio=args.threshold_ratio,
+                jobs.append(
+                    (
+                        "dxd_threshold",
+                        "  DXD-threshold "
+                        f"({args.dxd_threshold_threads} threads, "
+                        f"ratio={args.threshold_ratio:g})",
+                        {
+                            "algorithm": "dxd_threshold",
+                            "threads": args.dxd_threshold_threads,
+                            "process_timeout": args.dxd_process_timeout,
+                            "log_path": dxd_threshold_log,
+                            "threshold_ratio": args.threshold_ratio,
+                        },
+                    )
                 )
 
             if "ddxd" in selected_algorithms:
-                dyndxd_mode = "pure" if args.pure_dyndxd else "adaptive"
-                print(
-                    f"  DynDXD ({args.dyndxd_threads} threads, {dyndxd_mode})",
-                    flush=True,
+                dyndxd_mode = (
+                    "pure" if args.pure_dyndxd else "adaptive"
                 )
-                dyndxd = run_solver(
-                    solver=solver,
-                    instance=instance,
-                    algorithm="ddxd",
-                    threads=args.dyndxd_threads,
-                    cc_ett_max_calls=args.cc_ett_max_calls,
-                    cc_bfs_max_calls=args.cc_bfs_max_calls,
-                    solver_time_limit=args.solver_time_limit,
-                    process_timeout=args.dyndxd_process_timeout,
-                    log_path=ddxd_log,
-                    debug=args.debug,
-                    pure_dyndxd=args.pure_dyndxd,
-                    report_dnnf_size=args.report_dnnf_size,
-                    collect_cc_stats=args.collect_cc_stats,
+                jobs.append(
+                    (
+                        "ddxd",
+                        f"  DynDXD ({args.dyndxd_threads} threads, "
+                        f"{dyndxd_mode})",
+                        {
+                            "algorithm": "ddxd",
+                            "threads": args.dyndxd_threads,
+                            "process_timeout": args.dyndxd_process_timeout,
+                            "log_path": ddxd_log,
+                            "debug": args.debug,
+                            "pure_dyndxd": args.pure_dyndxd,
+                        },
+                    )
                 )
 
             if "pure_dyndxd" in selected_algorithms:
-                print(
-                    f"  DynDXD-pure ({args.dyndxd_threads} threads)",
-                    flush=True,
-                )
-                pure_dyndxd = run_solver(
-                    solver=solver,
-                    instance=instance,
-                    algorithm="pure_dyndxd",
-                    threads=args.dyndxd_threads,
-                    cc_ett_max_calls=0,
-                    cc_bfs_max_calls=0,
-                    solver_time_limit=args.solver_time_limit,
-                    process_timeout=args.dyndxd_process_timeout,
-                    log_path=pure_dyndxd_log,
-                    debug=args.debug,
-                    report_dnnf_size=args.report_dnnf_size,
-                    collect_cc_stats=args.collect_cc_stats,
+                jobs.append(
+                    (
+                        "pure_dyndxd",
+                        f"  DynDXD-pure ({args.dyndxd_threads} threads)",
+                        {
+                            "algorithm": "pure_dyndxd",
+                            "threads": args.dyndxd_threads,
+                            "cc_ett_max_calls": 0,
+                            "cc_bfs_max_calls": 0,
+                            "process_timeout": args.dyndxd_process_timeout,
+                            "log_path": pure_dyndxd_log,
+                            "debug": args.debug,
+                        },
+                    )
                 )
 
             if "hybrid" in selected_algorithms:
-                print(
-                    f"  Hybrid-{args.hybrid_engine} "
-                    f"({args.hybrid_threads} threads)",
-                    flush=True,
+                jobs.append(
+                    (
+                        "hybrid",
+                        f"  Hybrid-{args.hybrid_engine} "
+                        f"({args.hybrid_threads} threads)",
+                        {
+                            "algorithm": "hybrid",
+                            "threads": args.hybrid_threads,
+                            "process_timeout": args.hybrid_process_timeout,
+                            "log_path": hybrid_log,
+                            "debug": args.debug,
+                            "hybrid_ett_area_divisor":
+                                args.hybrid_ett_area_divisor,
+                            "threshold_ratio": args.threshold_ratio,
+                            "hybrid_runtime_policy": True,
+                            "hybrid_engine": args.hybrid_engine,
+                            "hybrid_decision_log": (
+                                hybrid_decision_log
+                                if args.stats_mode
+                                else None
+                            ),
+                        },
+                    )
                 )
-                hybrid = run_solver(
+
+            for _, message, _ in jobs:
+                print(message, flush=True)
+
+            def execute_job(
+                options: dict[str, object],
+            ) -> RunResult:
+                merged: dict[str, object] = {
+                    "cc_ett_max_calls": args.cc_ett_max_calls,
+                    "cc_bfs_max_calls": args.cc_bfs_max_calls,
+                    "solver_time_limit": args.solver_time_limit,
+                    "report_dnnf_size": args.report_dnnf_size,
+                    "collect_cc_stats": args.collect_cc_stats,
+                }
+                merged.update(options)
+                return run_solver(
                     solver=solver,
                     instance=instance,
-                    algorithm="hybrid",
-                    threads=args.hybrid_threads,
-                    cc_ett_max_calls=args.cc_ett_max_calls,
-                    cc_bfs_max_calls=args.cc_bfs_max_calls,
-                    solver_time_limit=args.solver_time_limit,
-                    process_timeout=args.hybrid_process_timeout,
-                    log_path=hybrid_log,
-                    debug=args.debug,
-                    report_dnnf_size=args.report_dnnf_size,
-                    collect_cc_stats=args.collect_cc_stats,
-                    hybrid_ett_area_divisor=args.hybrid_ett_area_divisor,
-                    threshold_ratio=args.threshold_ratio,
-                    hybrid_runtime_policy=True,
-                    hybrid_engine=args.hybrid_engine,
-                    hybrid_decision_log=(
-                        hybrid_decision_log if args.stats_mode else None
-                    ),
+                    **merged,
+                )
+
+            algorithm_results: dict[str, RunResult] = {}
+            worker_count = min(args.workers, len(jobs))
+            if worker_count <= 1:
+                for algorithm, _, options in jobs:
+                    algorithm_results[algorithm] = execute_job(options)
+            else:
+                with ThreadPoolExecutor(
+                    max_workers=worker_count
+                ) as executor:
+                    futures = {
+                        executor.submit(execute_job, options): algorithm
+                        for algorithm, _, options in jobs
+                    }
+                    for future in as_completed(futures):
+                        algorithm_results[
+                            futures[future]
+                        ] = future.result()
+
+            dxz = algorithm_results.get("dxz")
+            dxd = algorithm_results.get("dxd")
+            dxd_threshold = algorithm_results.get("dxd_threshold")
+            dyndxd = algorithm_results.get("ddxd")
+            pure_dyndxd = algorithm_results.get("pure_dyndxd")
+            hybrid = algorithm_results.get("hybrid")
+
+            for algorithm, result, threads in (
+                ("dxz", dxz, args.dxz_threads),
+                ("dxd", dxd, args.dxd_threads),
+                (
+                    "dxd_threshold",
+                    dxd_threshold,
+                    args.dxd_threshold_threads,
+                ),
+                ("ddxd", dyndxd, args.dyndxd_threads),
+                (
+                    "pure_dyndxd",
+                    pure_dyndxd,
+                    args.dyndxd_threads,
+                ),
+                ("hybrid", hybrid, args.hybrid_threads),
+            ):
+                if result is None:
+                    continue
+                algorithm_result_rows[algorithm].append(
+                    make_algorithm_output_row(
+                        result=result,
+                        experiment_id=experiment_id,
+                        instance=instance.name,
+                        rows=matrix_rows,
+                        cols=matrix_cols,
+                        graph_vertices=graph_vertices,
+                        graph_edges=graph_edges,
+                        threads=threads,
+                        hybrid_engine=(
+                            args.hybrid_engine
+                            if algorithm == "hybrid"
+                            else ""
+                        ),
+                    )
                 )
 
             speedup = None
@@ -1437,6 +2544,15 @@ def main() -> int:
                     "dxz_model_size": (
                         dxz.graph_size if dxz is not None else ""
                     ),
+                    "dxz_cache_hits": result_cc_stat(
+                        dxz, "Cache Hits"
+                    ),
+                    "dxz_cache_queries": result_cc_stat(
+                        dxz, "Cache Queries"
+                    ),
+                    "dxz_cache_hit_rate": result_cc_stat(
+                        dxz, "Cache Hit Rate"
+                    ),
                     "dxd_threads": args.dxd_threads if dxd is not None else "",
                     "dxd_status": dxd.status if dxd is not None else "",
                     "dxd_solver_time_sec": (
@@ -1455,6 +2571,15 @@ def main() -> int:
                     ),
                     "dxd_bfs_cpu_sec": result_cc_stat(
                         dxd, "DXD BFS CPU"
+                    ),
+                    "dxd_cache_hits": result_cc_stat(
+                        dxd, "Cache Hits"
+                    ),
+                    "dxd_cache_queries": result_cc_stat(
+                        dxd, "Cache Queries"
+                    ),
+                    "dxd_cache_hit_rate": result_cc_stat(
+                        dxd, "Cache Hit Rate"
                     ),
                     "dxd_threshold_threads": (
                         args.dxd_threshold_threads
@@ -1494,6 +2619,15 @@ def main() -> int:
                     ),
                     "dxd_threshold_bfs_cpu_sec": result_cc_stat(
                         dxd_threshold, "DXD BFS CPU"
+                    ),
+                    "dxd_threshold_cache_hits": result_cc_stat(
+                        dxd_threshold, "Cache Hits"
+                    ),
+                    "dxd_threshold_cache_queries": result_cc_stat(
+                        dxd_threshold, "Cache Queries"
+                    ),
+                    "dxd_threshold_cache_hit_rate": result_cc_stat(
+                        dxd_threshold, "Cache Hit Rate"
                     ),
                     "dyndxd_threads": (
                         args.dyndxd_threads if dyndxd is not None else ""
@@ -1620,6 +2754,15 @@ def main() -> int:
                             hybrid, "BFS Queries"
                         )
                     ),
+                    "hybrid_cache_hits": result_cc_stat(
+                        hybrid, "Cache Hits"
+                    ),
+                    "hybrid_cache_queries": result_cc_stat(
+                        hybrid, "Cache Queries"
+                    ),
+                    "hybrid_cache_hit_rate": result_cc_stat(
+                        hybrid, "Cache Hit Rate"
+                    ),
                     "pure_dyndxd_solutions_match": pure_dyndxd_solutions_match,
                     "hybrid_solutions_match": hybrid_solutions_match,
                     "all_solutions_match": all_solutions_match,
@@ -1655,6 +2798,15 @@ def main() -> int:
                     "model_size": hybrid.graph_size,
                     "runtime_policy": result_hybrid_or_cc_stat(
                         hybrid, "Runtime Policy"
+                    ),
+                    "cache_hits": result_cc_stat(
+                        hybrid, "Cache Hits"
+                    ),
+                    "cache_queries": result_cc_stat(
+                        hybrid, "Cache Queries"
+                    ),
+                    "cache_hit_rate": result_cc_stat(
+                        hybrid, "Cache Hit Rate"
                     ),
                     "component_query_calls": result_hybrid_or_cc_stat(
                         hybrid, "Component Query Calls"
@@ -1889,6 +3041,21 @@ def main() -> int:
                 )
             print("  " + ", ".join(summary_parts), flush=True)
 
+    write_sparse_csv(csv_path, result_rows, CSV_FIELDS)
+    for algorithm, path in algorithm_csv_paths.items():
+        write_sparse_csv(
+            path,
+            algorithm_result_rows[algorithm],
+            ALGORITHM_CSV_FIELDS,
+        )
+    sparsify_csv(hybrid_stats_path, HYBRID_STATS_FIELDS)
+    sparsify_csv(hybrid_decisions_path, DECISION_FIELDS)
+    sparsify_csv(thread_stats_path, THREAD_STATS_FIELDS)
+    sparsify_csv(
+        search_stats_path,
+        ["algorithm", *SEARCH_STATS_FIELDS],
+    )
+
     write_algorithm_summary(
         summary_path,
         result_rows,
@@ -1911,6 +3078,8 @@ def main() -> int:
                 list(csv.DictReader(hybrid_stream)),
             )
     print(f"Completed. CSV: {csv_path}")
+    for algorithm, path in algorithm_csv_paths.items():
+        print(f"{DISPLAY_NAMES[algorithm]} CSV: {path}")
     print(f"Algorithm summary: {summary_path}")
     if target_results:
         print(f"Target instances: {sum(target_results)}/{len(target_results)}")
